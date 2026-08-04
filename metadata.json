@@ -1,0 +1,6 @@
+{
+  "name": "MERN Stack Developer Portfolio",
+  "description": "Ultra-premium, interactive MERN Stack Developer portfolio featuring 3D ambient canvas, command menu, dynamic project showcases, skill radar, AI portfolio assistant, and luxury Dark UI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
