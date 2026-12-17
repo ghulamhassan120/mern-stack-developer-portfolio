@@ -15,7 +15,7 @@ export interface Project {
   id: string;
   title: string;
   subtitle: string;
-  category: 'MERN Full Stack' | 'AI & Cloud' | 'E-Commerce' | 'Admin Dashboards' | 'React/Next.js';
+  category: 'Web Apps' | 'Mobile Apps' | 'SaaS' | 'E-Commerce';
   description: string;
   longDescription: string;
   featured?: boolean;
@@ -95,7 +95,7 @@ export interface Testimonial {
   avatar: string;
   rating: number;
   text: string;
-  platform: 'Upwork Top Rated' | 'Fiverr Pro' | 'Direct Contract' | 'LinkedIn Recommendation';
+  platform: 'Direct Contract' | 'LinkedIn Recommendation' | 'Client Review';
   projectType: string;
 }
 
@@ -122,19 +122,3 @@ export interface ChatMessage {
   timestamp: string;
 }
 
-export interface GithubStatsData {
-  username: string;
-  totalContributions: number;
-  currentStreak: number;
-  longestStreak: number;
-  totalStars: number;
-  totalRepos: number;
-  topLanguages: { name: string; percentage: number; color: string }[];
-  recentRepos: {
-    name: string;
-    stars: number;
-    forks: number;
-    language: string;
-    description: string;
-  }[];
-}
