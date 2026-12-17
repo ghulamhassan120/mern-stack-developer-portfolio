@@ -1,3 +1,13 @@
+// ============================================================
+//  EDIT EVERYTHING FROM THIS ONE FILE
+//  Photo:      replace src/assets/images/profile.jpg
+//  WhatsApp:   DEVELOPER_INFO.whatsapp / whatsappLink below
+//  LinkedIn:   DEVELOPER_INFO.linkedin below
+//  Projects:   PROJECTS array below (add mobile app names +
+//              screenshots here when ready)
+//  Reviews:    TESTIMONIALS array below (add real client
+//              quotes here when you get them)
+// ============================================================
 import {
   Project,
   SkillCategory,
@@ -6,631 +16,484 @@ import {
   Education,
   Certificate,
   Testimonial,
-  BlogPost,
-  GithubStatsData
+  BlogPost
 } from '../types';
+
+// Imported properly so Vite bundles them (raw string paths
+// into the source folder break in production builds).
+import profileImage from '../assets/images/profile.jpg';
+import ecommercePreview from '../assets/images/nexus_ecommerce_preview_1785833157114.jpg';
+import dashboardPreview from '../assets/images/ai_saas_dashboard_preview_1785833254430.jpg';
 
 export const DEVELOPER_INFO = {
   name: "GHULAM HASSAN",
-  title: " Full Stack MERN Developer",
-  shortBio: "Architecting high-scale MERN applications, ultra-fast APIs, and AI-powered enterprise platforms with 99.9% uptime and luxury user experiences.",
-  location: "San Francisco, CA & Remote Worldwide",
+  title: "Full Stack Developer & Mobile App Developer",
+  shortBio: "I build complete web products with React, Next.js, Node.js and MongoDB — and cross-platform mobile apps with React Native & Expo. My projects are live and deployed, not just tutorial demos.",
+  location: "Pakistan · Working Worldwide",
   email: "ghulamhassan.dev6@gmail.com",
-  whatsapp: "03463628863",
+  whatsapp: "+92 346 3628863",
+  whatsappLink: "https://wa.me/923463628863",
   github: "https://github.com/ghulamhassan120",
   linkedin: "https://linkedin.com/in/ghulamhassan190",
-  upwork: "https://upwork.com/freelancers/alexriveramern",
-  fiverr: "https://fiverr.com/alexrivera_dev",
-  // twitter: "https://x.com/alexrivera_dev",
-  profileImage: "/src/assets/images/1.png",
-  experienceYears: 7,
-  completedProjects: 120,
-  happyClients: 48,
-  clientSatisfaction: "99.8%",
-  hourlyRate: "$65/hr - $90/hr",
-  availability: "Available for Q3/Q4 Contracts & Advisory",
+  profileImage,
+  liveProducts: 3,
+  availability: "Available for Freelance & Remote Work",
   resumeUrl: "#resume",
 };
 
 export const PROJECTS: Project[] = [
   {
-    id: "nexus-commerce",
-    title: "Nexus Commerce Pro",
-    subtitle: "Enterprise Headless MERN E-Commerce Platform",
-    category: "E-Commerce",
-    description: "Ultra-fast headless MERN e-commerce engine with Redis caching, Stripe Webhooks, real-time order tracking, and sub-100ms API response times.",
-    longDescription: "Nexus Commerce Pro is an enterprise-grade e-commerce application engineered from the ground up using the MERN stack. It features microservices for inventory and payment processing, atomic Redis caching for high traffic spikes, sub-second product searches powered by MongoDB Atlas Search, and an integrated admin telemetry dashboard.",
+    id: "pakforces-preparation",
+    title: "PakForces Preparation",
+    subtitle: "Pakistan Army / Navy / Air Force Test Preparation Portal",
+    category: "Web Apps",
+    description: "Live test-preparation platform for Pakistan Armed Forces aspirants — live vacancies, a 1,400-question bank, per-user shuffled tests and AI-generated questions with admin approval.",
+    longDescription: "PakForces Preparation is a full stack MERN product deployed on Vercel. Students sign up, browse live Army/Navy/Air Force vacancies, and take practice tests from a 1,400-question bank (7 subjects × 200 questions). Every user gets their own shuffled question and option order, stored per account. An admin panel manages vacancies and questions, and a Gemini AI panel generates new questions into a pending queue — nothing enters the bank without admin approval, keeping the bank at exactly 200 per subject.",
     featured: true,
-    image: "/src/assets/images/nexus_ecommerce_preview_1785833157114.jpg",
-    techStack: ["React 19", "Node.js", "Express", "MongoDB", "Redis", "Stripe", "Tailwind CSS", "TypeScript"],
-    githubUrl: "https://github.com/alexrivera-dev/nexus-commerce-pro",
-    liveUrl: "https://nexus-commerce.demo.app",
+    image: dashboardPreview,
+    techStack: ["React", "Node.js", "Express", "MongoDB", "JWT Auth", "Gemini AI", "Tailwind CSS", "Vercel"],
+    githubUrl: "https://github.com/ghulamhassan120/Full-Stack-PakForces",
+    liveUrl: "https://pakforces.vercel.app",
     metrics: [
-      { label: "Lighthouse Score", value: "99/100" },
-      { label: "API Latency", value: "< 45ms" },
-      { label: "Monthly Revenue Handled", value: "$1.4M+" }
+      { label: "Question Bank", value: "1,400" },
+      { label: "Subjects", value: "7 × 200" },
+      { label: "Status", value: "Live" }
     ],
     features: [
-      "Headless MERN Architecture with GraphQL & REST API endpoints",
-      "Stripe payment gateway with webhook verification & auto-invoicing",
-      "Real-time inventory synchronization across multi-warehouse setups",
-      "Elastic search filtering with MongoDB Atlas Search & Redis memoization",
-      "Role-based Access Control (RBAC) Admin Dashboard with live sales charts"
+      "Live Army / Navy / Air Force vacancy listings with admin management",
+      "1,400-question bank — 7 subjects, 200 questions each",
+      "Per-user shuffled question + option order, saved per account",
+      "Gemini AI question generation with admin approval queue",
+      "JWT authentication with secure refresh-token cookies",
+      "Full admin panel: users, vacancies, questions, medical requirements"
     ],
-    challenges: "Handling thousands of concurrent checkout requests during flash sales without database locks or duplicate payment attempts.",
-    solution: "Implemented Redis distributed locks and transactional MongoDB operations with idempotency keys on payment webhooks.",
-    likes: 342,
-    architectureDiagram: ["React Client", "Express API Gateway", "Redis Memory Cache", "MongoDB Atlas Cluster", "Stripe Microservice"],
-    simulatedPreviewType: "ecommerce"
-  },
-  {
-    id: "omnibot-ai-saas",
-    title: "OmniBot AI SaaS",
-    subtitle: "Multimodal AI Assistant & Document Intelligence",
-    category: "AI & Cloud",
-    description: "Enterprise MERN SaaS platform leveraging Gemini 2.5 Flash for PDF analysis, voice synthesis, live code execution, and real-time streaming chat.",
-    longDescription: "OmniBot AI empowers businesses to turn raw data, documents, and customer tickets into actionable intelligence. Built with React 19 and Node.js, it streams AI responses chunk-by-chunk over Server-Sent Events (SSE), supports workspace team collaboration, and handles multi-modal inputs.",
-    featured: true,
-    image: "/src/assets/images/ai_saas_dashboard_preview_1785833254430.jpg",
-    techStack: ["React 19", "Gemini API", "Express", "Node.js", "MongoDB", "WebSockets", "Tailwind CSS", "Docker"],
-    githubUrl: "https://github.com/alexrivera-dev/omnibot-ai-saas",
-    liveUrl: "https://omnibot-ai.demo.app",
-    metrics: [
-      { label: "Active Tokens/Day", value: "12.5M+" },
-      { label: "Streaming Speed", value: "140 wpm" },
-      { label: "User Retention", value: "88%" }
-    ],
-    features: [
-      "Gemini 2.5 Flash integration with custom system instruction prompts",
-      "RAG document search with Vector Embeddings stored in MongoDB",
-      "Real-time streaming response engine over SSE (Server-Sent Events)",
-      "Team organization workspaces with usage quotas & billing management",
-      "Export chat conversations to PDF, Markdown, or JSON formats"
-    ],
-    challenges: "Managing streaming tokens gracefully in React without triggering infinite re-renders or dropped frames.",
-    solution: "Designed a custom streaming state reducer with chunk batching and throttled UI buffer flushing.",
-    likes: 512,
-    architectureDiagram: ["React 19 UI", "SSE Streaming Gateway", "Node.js Controller", "Gemini AI Engine", "MongoDB Vector Store"],
-    simulatedPreviewType: "saas"
-  },
-  {
-    id: "healthsync-telemed",
-    title: "HealthSync Portal",
-    subtitle: "MERN Hospital & Telemedicine Management",
-    category: "MERN Full Stack",
-    description: "HIPAA-compliant telemedicine platform featuring real-time WebRTC video calls, patient EMR records, doctor scheduling, and automated prescription generation.",
-    longDescription: "HealthSync revolutionizes healthcare delivery by bridging patients and doctors through secure digital consultations. Built using MongoDB Mongoose models, Node Express backend, and React client, it supports instant appointment booking, digital prescriptions, and encrypted chat.",
-    featured: false,
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
-    techStack: ["React 19", "WebRTC", "Express", "Node.js", "MongoDB", "JWT", "Tailwind CSS"],
-    githubUrl: "https://github.com/alexrivera-dev/healthsync-telemedicine",
-    liveUrl: "https://healthsync-med.demo.app",
-    metrics: [
-      { label: "Consultations Completed", value: "45,000+" },
-      { label: "Video Uptime", value: "99.95%" },
-      { label: "Doctor Rating", value: "4.9/5" }
-    ],
-    features: [
-      "HD Peer-to-Peer WebRTC Video & Audio Consultations",
-      "Encrypted Patient Medical Record (EMR) Vault with Audit Logs",
-      "Automated Doctor Schedule Slot Management & Calendar Sync",
-      "Digital Prescription Generator with QR code verification",
-      "Integrated Twilio SMS appointment reminders"
-    ],
-    challenges: "Maintaining zero-latency WebRTC connection negotiations through strict enterprise firewalls.",
-    solution: "Configured turn/stun server fallback nodes with auto-reconnection handshakes in Node.js socket handlers.",
-    likes: 289,
-    architectureDiagram: ["React App", "Signal Server (Express)", "STUN/TURN Nodes", "WebRTC Stream", "MongoDB EMR Vault"],
+    challenges: "Every new user needed a different test while the question bank had to stay fixed at 200 per subject, and AI-generated questions could not enter the bank unchecked.",
+    solution: "Stored a shuffled question set per user account, and built an approval-rotation system: Gemini generates into a pending queue, and only on admin approval does a question enter the bank while the oldest one leaves.",
+    likes: 0,
+    architectureDiagram: ["React Frontend", "Express API", "MongoDB Atlas", "Gemini AI", "Vercel Hosting"],
     simulatedPreviewType: "dashboard"
   },
   {
-    id: "edupulse-lms",
-    title: "EduPulse LMS Pro",
-    subtitle: "Interactive MERN Learning Management System",
-    category: "MERN Full Stack",
-    description: "Next-gen educational platform with video course streaming, interactive coding sandboxes, automated quizzes, and dynamic PDF certificate generation.",
-    longDescription: "EduPulse delivers immersive online learning experiences for over 80,000 students. Developers can stream HLS video, test code directly in an embedded browser sandbox, track lesson progress, and earn cryptographic certificates upon course completion.",
+    id: "e-cormarce-store",
+    title: "E-Commerce Store",
+    subtitle: "Full Stack Online Store with Admin Panel",
+    category: "E-Commerce",
+    description: "Complete e-commerce system — product management, cart, orders, JWT authentication and Cloudinary image uploads. Backend live on Vercel.",
+    longDescription: "A full stack e-commerce application built with React on the frontend and Node.js, Express and MongoDB on the backend. It includes product catalog management, cart and order flow, user authentication with JWT, and product image uploads through Cloudinary. The backend is deployed live on Vercel and connected to MongoDB Atlas.",
     featured: false,
-    image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=1200&q=80",
-    techStack: ["React 19", "Node.js", "Express", "MongoDB", "Cloudinary", "Monaco Editor", "Tailwind CSS"],
-    githubUrl: "https://github.com/alexrivera-dev/edupulse-lms-pro",
-    liveUrl: "https://edupulse-lms.demo.app",
+    image: ecommercePreview,
+    techStack: ["React", "Node.js", "Express", "MongoDB", "Cloudinary", "JWT", "Tailwind CSS"],
+    githubUrl: "https://github.com/ghulamhassan120/E-cormarce",
+    liveUrl: "https://e-cormarce-6x3m.vercel.app",
     metrics: [
-      { label: "Enrolled Students", value: "82,000+" },
-      { label: "Video Load Time", value: "< 250ms" },
-      { label: "Course Completion", value: "76%" }
+      { label: "Stack", value: "MERN" },
+      { label: "Images", value: "Cloudinary" },
+      { label: "Status", value: "Live" }
     ],
     features: [
-      "Adaptive HLS video streaming powered by Cloudinary CDN",
-      "In-browser code execution sandbox powered by Web Workers",
-      "Gamified student leaderboards & achievement badges",
-      "Instructor analytics portal for revenue & enrollment tracking",
-      "Dynamic certificate generation with verified PDF download"
+      "Product catalog with categories and image uploads via Cloudinary",
+      "Cart and order management flow",
+      "JWT-based user authentication and protected routes",
+      "Admin product management",
+      "REST API backend deployed on Vercel with MongoDB Atlas"
     ],
-    challenges: "Handling browser memory overhead while compiling JavaScript code inside client sandboxes.",
-    solution: "Isolated code executions inside sandboxed Web Workers with strict execution time limits.",
-    likes: 215,
-    architectureDiagram: ["React UI", "Express Backend", "Cloudinary Video CDN", "MongoDB Collections", "Web Worker Sandbox"],
-    simulatedPreviewType: "lms"
+    challenges: "Deploying a traditional Express server with file uploads on serverless hosting without rewriting the whole backend.",
+    solution: "Split the backend into an app module plus a serverless entry point, and moved all image storage to Cloudinary so nothing depends on local disk.",
+    likes: 0,
+    architectureDiagram: ["React Storefront", "Express API", "MongoDB Atlas", "Cloudinary CDN", "Vercel"],
+    simulatedPreviewType: "ecommerce"
   },
   {
-    id: "cryptic-chathub",
-    title: "Cryptic ChatHub",
-    subtitle: "Real-Time E2E Encrypted Chat & Collaboration",
-    category: "MERN Full Stack",
-    description: "High-concurrency messaging application built on Node WebSockets and MongoDB, with Signal protocol end-to-end encryption and voice channels.",
-    longDescription: "Cryptic ChatHub gives privacy-focused teams a secure communication hub. All messages are encrypted client-side before transmission over WebSockets, ensuring zero-knowledge privacy on the Node.js server.",
+    id: "passport-photo-maker",
+    title: "Passport / CNIC Photo Maker",
+    subtitle: "SaaS Tool — AI Background Removal & Print Sheets",
+    category: "SaaS",
+    description: "SaaS tool that removes photo backgrounds with AI, applies white/blue background, auto-frames the face to passport size and generates print-ready sheets.",
+    longDescription: "Passport / CNIC Photo Maker solves a real local problem: people need passport and CNIC photos with exact size and background rules. Upload a photo, the AI removes the background, the face is auto-framed inside a head guide, and you can download a single high-resolution photo, a 4×6 / A4 print sheet with cut lines at 300 DPI, or an online-upload file under 60 KB. Presets cover Pakistan Passport (35×45mm), CNIC, studio blue forms and 2×2 inch.",
     featured: false,
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
-    techStack: ["React 19", "Socket.io", "Express", "Node.js", "MongoDB", "WebCrypto API", "Tailwind CSS"],
-    githubUrl: "https://github.com/alexrivera-dev/cryptic-chathub",
-    liveUrl: "https://cryptic-chat.demo.app",
+    image: dashboardPreview,
+    techStack: ["React", "AI Background Removal", "Canvas API", "Face Detection", "Tailwind CSS"],
+    githubUrl: "https://github.com/ghulamhassan120",
+    liveUrl: "https://github.com/ghulamhassan120",
     metrics: [
-      { label: "Concurrent Socket Conn", value: "50,000" },
-      { label: "Encryption", value: "AES-GCM-256" },
-      { label: "Message Delivery", value: "< 15ms" }
+      { label: "Presets", value: "4 Sizes" },
+      { label: "Print Sheet", value: "300 DPI" },
+      { label: "Upload File", value: "< 60 KB" }
     ],
     features: [
-      "End-to-end key exchange using WebCrypto API diffie-hellman keys",
-      "Real-time typing indicators, read receipts, and online status sync",
-      "Rich media attachments with client-side image compression",
-      "Group voice channels powered by WebAudio and WebRTC",
-      "Message search with client-side decrypted index"
+      "AI background removal to white / studio blue / light blue",
+      "Face auto-framing with drag, zoom and brightness adjustment",
+      "Pakistan Passport 35×45mm, CNIC, studio blue and 2×2 inch presets",
+      "4×6 inch and A4 print sheets with cut lines at 300 DPI",
+      "Online-upload file export (350×467px, under 60 KB)"
     ],
-    challenges: "Syncing socket state across multiple scaled Express server instances.",
-    solution: "Utilized Redis Pub/Sub adapter for Socket.io across clustered Node processes.",
-    likes: 198,
-    architectureDiagram: ["React Chat UI", "Socket.io Gateway", "Redis Pub/Sub Broker", "MongoDB Message Store", "WebCrypto Keys"],
-    simulatedPreviewType: "chat"
+    challenges: "Passport photos have strict size, background and head-position rules, but users upload ordinary phone photos from any angle and lighting.",
+    solution: "Combined AI segmentation for clean cutouts with face detection to auto-frame the head inside the guide, plus manual drag/zoom so users can fine-tune before printing.",
+    likes: 0,
+    architectureDiagram: ["Photo Upload", "AI Segmentation", "Face Framing", "Canvas Export", "Print Sheet"],
+    simulatedPreviewType: "saas"
   },
   {
-    id: "veloce-admin-pro",
-    title: "Veloce Enterprise Admin",
-    subtitle: "Multi-Tenant MERN Analytics Dashboard",
-    category: "Admin Dashboards",
-    description: "Sophisticated enterprise dashboard featuring real-time financial charts, system health monitors, user audit logs, and customizable widget grids.",
-    longDescription: "Veloce Admin Pro serves enterprise decision makers with real-time operational visibility. Built with React 19, Recharts, Express, and MongoDB, it features dynamic theme customizers, drill-down data tables, CSV exports, and RBAC security.",
+    id: "mobile-apps-react-native",
+    title: "Mobile Apps — React Native & Expo",
+    subtitle: "Cross-Platform iOS & Android Apps from One Codebase",
+    category: "Mobile Apps",
+    description: "Mobile applications built with React Native and Expo — one codebase for Android and iOS, connected to the same Node.js / MongoDB backends as my web products.",
+    longDescription: "Alongside web development, I build cross-platform mobile apps with React Native and Expo. One TypeScript codebase ships to both Android and iOS, with navigation, forms, API integration and device features handled through Expo's tooling. Apps connect to the same Express + MongoDB backends used by my web products, so web and mobile share one system.",
     featured: false,
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-    techStack: ["React 19", "Express", "Node.js", "MongoDB", "Recharts", "Tailwind CSS", "TypeScript"],
-    githubUrl: "https://github.com/alexrivera-dev/veloce-admin-pro",
-    liveUrl: "https://veloce-admin.demo.app",
+    image: ecommercePreview,
+    techStack: ["React Native", "Expo", "TypeScript", "Node.js", "MongoDB", "REST APIs"],
+    githubUrl: "https://github.com/ghulamhassan120",
+    liveUrl: "https://github.com/ghulamhassan120",
     metrics: [
-      { label: "Data Records Rendered", value: "1M+" },
-      { label: "Chart Render Time", value: "16ms (60fps)" },
-      { label: "Export Speed", value: "50k rows in 1s" }
+      { label: "Platforms", value: "iOS + Android" },
+      { label: "Codebase", value: "One" },
+      { label: "Framework", value: "Expo" }
     ],
     features: [
-      "Draggable drag-and-drop dashboard widget customizer",
-      "Real-time WebSocket data stream for server health metrics",
-      "Advanced table filtering, virtual scrolling, and multi-sort",
-      "Automated PDF & CSV report generation engine",
-      "Granular user permissions matrix (Owner, Admin, Manager, Analyst)"
+      "One React Native codebase for Android and iOS",
+      "Expo tooling for fast builds and updates",
+      "Navigation, forms and API-driven screens",
+      "Shared Node.js / MongoDB backend with web products",
+      "TypeScript across the whole app"
     ],
-    challenges: "Rendering 100,000+ data rows without causing browser UI freezes.",
-    solution: "Implemented virtualized row DOM windowing with React Window and Web Workers data parsing.",
-    likes: 276,
-    architectureDiagram: ["React 19 Dashboard", "Recharts Layer", "Express Aggregation Pipeline", "MongoDB TimeSeries", "Redis Cache"],
+    challenges: "Keeping one codebase feeling native on both Android and iOS without doubling development time.",
+    solution: "React Native with Expo and platform-aware styling, backed by shared REST APIs so mobile and web stay in sync.",
+    likes: 0,
+    architectureDiagram: ["React Native App", "Expo", "REST API", "Express Backend", "MongoDB Atlas"],
     simulatedPreviewType: "dashboard"
   }
 ];
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    title: "Frontend Mastery",
+    title: "Frontend",
     iconName: "Layout",
     skills: [
-      { name: "React 19 / Next.js 15", level: 98, experience: "7 Years", icon: "Atom", badge: "Expert", description: "Hooks, Server Actions, Suspense, Concurrent Rendering, Custom Hooks, Context" },
-      { name: "TypeScript", level: 95, experience: "6 Years", icon: "FileCode", badge: "Expert", description: "Strict typing, Generics, Utility Types, AST, Type Guards" },
-      { name: "Tailwind CSS v4", level: 98, experience: "5 Years", icon: "Palette", badge: "Expert", description: "Custom Design Systems, Responsive Breakpoints, Glassmorphism, Animations" },
-      { name: "Framer Motion & GSAP", level: 92, experience: "4 Years", icon: "Sparkles", badge: "Advanced", description: "Scroll animations, Layout Morphing, 3D Tilt, Particle Physics" },
-      { name: "Redux Toolkit / Zustand", level: 94, experience: "6 Years", icon: "Database", badge: "Expert", description: "Global state management, RTK Query, Persistent Store, Selectors" }
+      { name: "React / Next.js", level: 90, experience: "Core Skill", icon: "Atom", badge: "Strong", description: "Hooks, components, routing, state management, API integration" },
+      { name: "TypeScript", level: 85, experience: "Core Skill", icon: "FileCode", badge: "Strong", description: "Typed components, interfaces, safer refactoring" },
+      { name: "Tailwind CSS", level: 92, experience: "Core Skill", icon: "Palette", badge: "Strong", description: "Responsive layouts, design systems, dark themes, animations" },
+      { name: "Framer Motion", level: 80, experience: "Used in Projects", icon: "Sparkles", badge: "Good", description: "Scroll animations, page transitions, hover effects" }
     ]
   },
   {
-    title: "Backend & Microservices",
+    title: "Mobile App Development",
+    iconName: "Smartphone",
+    skills: [
+      { name: "React Native", level: 88, experience: "Core Skill", icon: "Smartphone", badge: "Strong", description: "Cross-platform Android & iOS apps from one codebase" },
+      { name: "Expo", level: 88, experience: "Core Skill", icon: "Rocket", badge: "Strong", description: "Fast builds, device APIs, over-the-air updates" },
+      { name: "Mobile UI / Navigation", level: 85, experience: "Used in Projects", icon: "Layout", badge: "Good", description: "Stack & tab navigation, forms, lists, gestures" }
+    ]
+  },
+  {
+    title: "Backend & Database",
     iconName: "Server",
     skills: [
-      { name: "Node.js & Express.js", level: 96, experience: "7 Years", icon: "Server", badge: "Expert", description: "REST APIs, Express Middleware, Event Loop optimization, Clustering, Streams" },
-      { name: "MongoDB & Mongoose", level: 95, experience: "7 Years", icon: "Database", badge: "Expert", description: "Aggregation Pipelines, Indexing, Sharding, Schema Design, Atlas Search" },
-      { name: "Redis & Caching", level: 90, experience: "5 Years", icon: "Zap", badge: "Advanced", description: "In-memory caching, Pub/Sub messaging, Distributed locking, Rate limiting" },
-      { name: "WebSockets & Socket.io", level: 92, experience: "5 Years", icon: "Radio", badge: "Advanced", description: "Real-time bidirectional streaming, Room channels, Heartbeat reconnections" },
-      { name: "JWT, OAuth 2.0 & Auth", level: 94, experience: "6 Years", icon: "Lock", badge: "Expert", description: "Secure cookie storage, Refresh tokens, RBAC, Passkeys, Google/GitHub OAuth" }
+      { name: "Node.js & Express", level: 90, experience: "Core Skill", icon: "Server", badge: "Strong", description: "REST APIs, middleware, file uploads, serverless deployment" },
+      { name: "MongoDB & Mongoose", level: 88, experience: "Core Skill", icon: "Database", badge: "Strong", description: "Schema design, aggregation, Atlas hosting" },
+      { name: "JWT Authentication", level: 88, experience: "Used in Projects", icon: "Lock", badge: "Strong", description: "Access + refresh tokens, secure cookies, protected routes" },
+      { name: "REST API Design", level: 90, experience: "Core Skill", icon: "Plug", badge: "Strong", description: "Clean endpoints, validation, error handling" }
     ]
   },
   {
-    title: "Cloud, DevOps & Tools",
+    title: "Tools, Deployment & AI",
     iconName: "Cloud",
     skills: [
-      { name: "Docker & Containers", level: 88, experience: "4 Years", icon: "Container", badge: "Advanced", description: "Multi-stage Dockerfiles, Docker Compose, Microservice orchestration" },
-      { name: "AWS & GCP Cloud Run", level: 86, experience: "4 Years", icon: "CloudRain", badge: "Advanced", description: "EC2, S3, CloudFront, Lambda, Serverless deployment, Cloud Run" },
-      { name: "Git & GitHub CI/CD", level: 95, experience: "7 Years", icon: "GitBranch", badge: "Expert", description: "GitHub Actions, Workflows, Branch protection, Automated lint/test" },
-      { name: "Vercel & Render", level: 96, experience: "5 Years", icon: "Globe", badge: "Expert", description: "Edge functions, Incremental Static Regeneration, Environment variables" }
-    ]
-  },
-  {
-    title: "AI Integration & Next-Gen",
-    iconName: "Cpu",
-    skills: [
-      { name: "Gemini API & LLMs", level: 94, experience: "3 Years", icon: "Bot", badge: "Expert", description: "Multimodal prompts, Streaming responses, System instructions, Function calling" },
-      { name: "OpenAI & Vector DBs", level: 90, experience: "3 Years", icon: "Brain", badge: "Advanced", description: "Embeddings, Pinecone, MongoDB Atlas Vector Search, RAG pipelines" },
-      { name: "Three.js & Canvas FX", level: 85, experience: "3 Years", icon: "Box", badge: "Intermediate", description: "3D particle grids, WebGL shaders, Interactive canvas backgrounds" }
+      { name: "Git & GitHub", level: 88, experience: "Daily Use", icon: "GitBranch", badge: "Strong", description: "Version control, branches, GitHub-based deployment" },
+      { name: "Vercel Deployment", level: 90, experience: "Live Products", icon: "Globe", badge: "Strong", description: "Frontend + serverless backend deploys, env variables" },
+      { name: "Gemini AI Integration", level: 82, experience: "Used in PakForces", icon: "Bot", badge: "Good", description: "AI question generation, structured JSON responses, approval queues" },
+      { name: "Cloudinary", level: 82, experience: "Used in E-Commerce", icon: "CloudRain", badge: "Good", description: "Image upload, storage and CDN delivery" }
     ]
   }
 ];
 
 export const SERVICES: Service[] = [
   {
-    id: "mern-app-dev",
-    title: "Full Stack MERN Web Development",
-    description: "End-to-end custom web application engineering using MongoDB, Express, React, and Node.js with ultra-clean code and scalable architecture.",
+    id: "full-stack-web",
+    title: "Full Stack Web Development",
+    description: "Complete web applications with React/Next.js frontend, Node.js + Express backend and MongoDB — built, deployed and live, like PakForces.",
     icon: "Layers",
     features: [
-      "Custom React 19 Frontend with Tailwind CSS",
-      "Robust Express/Node.js API Architecture",
-      "MongoDB Database Design with Mongoose Schema",
-      "JWT / OAuth Authentication & Authorization",
-      "Full Mobile & Tablet Responsive Layouts"
+      "React / Next.js frontend with Tailwind CSS",
+      "Node.js + Express REST API backend",
+      "MongoDB database design",
+      "Login, signup and admin panel",
+      "Deployment on Vercel included"
     ],
     popular: true,
-    startingPrice: "$2,500",
-    deliveryTime: "2-3 Weeks"
+    startingPrice: "$500",
+    deliveryTime: "2-4 Weeks"
   },
   {
-    id: "api-microservices",
-    title: "Custom RESTful & GraphQL APIs",
-    description: "High-performance API backends built for extreme speed, Redis caching, robust security, rate-limiting, and 99.99% reliability.",
-    icon: "Server",
+    id: "mobile-app-dev",
+    title: "Mobile App Development",
+    description: "Cross-platform Android & iOS apps with React Native and Expo — one codebase, connected to your backend.",
+    icon: "Smartphone",
     features: [
-      "RESTful & GraphQL Endpoint Design",
-      "Redis Caching Layer for sub-50ms responses",
-      "Socket.io WebSockets for Real-time Data",
-      "Swagger / Postman API Documentation",
-      "Automated Unit & Integration Testing"
+      "React Native + Expo, Android & iOS",
+      "Login, navigation and API screens",
+      "Connected to Node.js / MongoDB backend",
+      "Clean, fast mobile UI",
+      "Builds ready for Play Store / App Store"
     ],
-    startingPrice: "$1,500",
-    deliveryTime: "1-2 Weeks"
+    startingPrice: "$600",
+    deliveryTime: "2-4 Weeks"
   },
   {
-    id: "saas-admin-dashboards",
-    title: "SaaS & Enterprise Admin Dashboards",
-    description: "Data-dense, interactive dashboards equipped with real-time financial charts, user management, export tools, and sleek modern UI.",
-    icon: "BarChart3",
-    features: [
-      "Interactive Charts with Recharts & D3",
-      "Role-based Access Control (RBAC)",
-      "CSV, PDF & Excel Export Engines",
-      "Dark & Light Mode Luxury Themes",
-      "Real-time Notification Feeds"
-    ],
-    popular: true,
-    startingPrice: "$2,000",
-    deliveryTime: "2 Weeks"
-  },
-  {
-    id: "ecommerce-engines",
-    title: "Custom E-Commerce Platforms",
-    description: "High-converting online shopping engines with custom cart management, Stripe payments, inventory webhooks, and SEO optimizations.",
+    id: "ecommerce-store",
+    title: "E-Commerce Store",
+    description: "Online store with product management, cart, orders and image uploads — based on my live e-commerce system.",
     icon: "ShoppingBag",
     features: [
-      "Stripe, PayPal & Crypto Payment Integrations",
-      "Real-time Inventory & Order Status Sync",
-      "SEO & Open Graph Meta Optimizations",
-      "Customer Review & Rating System",
-      "Admin Inventory & Sales Analytics"
+      "Product catalog with categories",
+      "Cart and order management",
+      "Cloudinary image uploads",
+      "Customer accounts with JWT auth",
+      "Admin panel for products & orders"
     ],
-    startingPrice: "$3,000",
+    startingPrice: "$700",
     deliveryTime: "3-4 Weeks"
   },
   {
-    id: "ai-llm-integration",
-    title: "AI Integration & LLM SaaS Solutions",
-    description: "Supercharge your software with Gemini 2.5 Flash, OpenAI models, automated document processing, intelligent chatbots, and RAG pipelines.",
-    icon: "Sparkles",
+    id: "saas-tool",
+    title: "SaaS Tool / Dashboard",
+    description: "Subscription-style tools and admin dashboards with user accounts, data management and AI features where needed.",
+    icon: "BarChart3",
     features: [
-      "Gemini API & OpenAI API Integration",
-      "Real-time Response Streaming over SSE",
-      "Custom RAG Vector Document Processing",
-      "Smart Prompt Engineering & Guardrails",
-      "Voice & Image Generation Features"
+      "User accounts and roles",
+      "Admin dashboard with real data",
+      "AI features (Gemini API) on request",
+      "Reports and exports",
+      "Deployed and maintained on Vercel"
     ],
-    startingPrice: "$1,800",
+    startingPrice: "$600",
+    deliveryTime: "2-4 Weeks"
+  },
+  {
+    id: "api-backend",
+    title: "REST API Backend",
+    description: "Clean, secure API backend for your web or mobile app — authentication, validation and database included.",
+    icon: "Server",
+    features: [
+      "Express REST API with clean structure",
+      "JWT authentication & protected routes",
+      "MongoDB schema design",
+      "File / image upload handling",
+      "Deployed with environment variables"
+    ],
+    startingPrice: "$300",
     deliveryTime: "1-2 Weeks"
   },
   {
-    id: "performance-audit",
-    title: "Performance Optimization & Code Audit",
-    description: "Transform lagging web applications into lightning-fast platforms with 95+ Lighthouse scores, code refactoring, and security patches.",
+    id: "fix-and-improve",
+    title: "Fix & Improve Existing App",
+    description: "Bug fixes, design polish, new features or deployment help for your existing React / Node.js project.",
     icon: "Zap",
     features: [
-      "Lighthouse 95+ Score Optimization",
-      "Bundle Size Reduction & Code Splitting",
-      "MongoDB Query Indexing & Aggregation Tuning",
-      "Security Vulnerability Audit & Patches",
-      "Memory Leak Detection & Fixes"
+      "Bug fixing and error cleanup",
+      "Design and responsiveness improvements",
+      "New pages or features",
+      "Deployment to Vercel",
+      "Clear explanation of every change"
     ],
-    startingPrice: "$800",
-    deliveryTime: "3-5 Days"
+    startingPrice: "$100",
+    deliveryTime: "2-7 Days"
   }
 ];
 
+// Honest journey: real products built and shipped, no fake employers.
 export const EXPERIENCES: Experience[] = [
   {
-    id: "exp-1",
-    period: "2023 - PRESENT",
-    role: "Senior Full Stack MERN Tech Lead",
-    company: "Veloce Tech Solutions",
-    location: "San Francisco, CA (Hybrid)",
-    type: "Lead",
-    description: "Leading an engineering squad of 8 full-stack developers in building enterprise SaaS platforms for Fortune 500 fintech and e-commerce clients.",
+    id: "journey-pakforces",
+    period: "LIVE PRODUCT",
+    role: "PakForces Preparation — Full Stack Product",
+    company: "Self-Built & Deployed",
+    location: "Pakistan · Remote",
+    type: "Contract",
+    description: "Built and deployed a complete test-preparation portal for Pakistan Army, Navy and Air Force aspirants — live vacancies, 1,400-question bank, per-user shuffled tests and an AI question panel.",
     achievements: [
-      "Architected microservice backend using Express, Node, Redis, and MongoDB handling 4M+ daily API requests.",
-      "Reduced client platform bounce rates by 35% through SSR React performance overhauls.",
-      "Mentored junior developers and established CI/CD GitHub Actions pipelines reducing deployment times by 60%."
+      "Full MERN stack: React frontend, Express API, MongoDB Atlas, deployed on Vercel.",
+      "Per-user shuffled question sets stored per account — every new user gets a fresh test.",
+      "Gemini AI generates questions into an admin approval queue; bank stays at 200 per subject."
     ],
-    skills: ["React 19", "Node.js", "Express", "MongoDB", "Redis", "TypeScript", "AWS"]
+    skills: ["React", "Node.js", "Express", "MongoDB", "Gemini AI", "Vercel"]
   },
   {
-    id: "exp-2",
-    period: "2021 - 2023",
-    role: "Senior Full Stack Developer",
-    company: "CloudScale Inc.",
-    location: "Remote",
-    type: "Full-time",
-    description: "Engineered high-concurrency cloud dashboards, real-time collaboration tools, and custom payment engines for global startups.",
+    id: "journey-ecommerce-saas",
+    period: "LIVE PRODUCTS",
+    role: "E-Commerce Store & Passport Photo Maker SaaS",
+    company: "Self-Built & Deployed",
+    location: "Pakistan · Remote",
+    type: "Contract",
+    description: "Shipped a full e-commerce system with Cloudinary uploads and JWT auth, plus a SaaS photo tool with AI background removal and print-ready passport sheets.",
     achievements: [
-      "Integrated Gemini API and OpenAI models into customer support SaaS, handling 500k automated inquiries monthly.",
-      "Designed real-time WebSockets notification engine supporting 30k concurrent socket connections.",
-      "Achieved 99.8% customer satisfaction score across 40+ completed contract sprints."
+      "E-commerce backend live on Vercel with products, cart, orders and admin management.",
+      "Passport/CNIC Photo Maker: AI cutout, face auto-framing, 300 DPI print sheets.",
+      "Real deployment experience: serverless Express, env variables, production debugging."
     ],
-    skills: ["MERN Stack", "Gemini API", "WebSockets", "Stripe", "Docker", "Tailwind CSS"]
+    skills: ["React", "Express", "MongoDB", "Cloudinary", "AI Tools", "Tailwind CSS"]
   },
   {
-    id: "exp-3",
-    period: "2019 - 2021",
-    role: "MERN Stack Developer",
-    company: "CodeCraft Digital Agency",
-    location: "Austin, TX",
-    type: "Full-time",
-    description: "Developed custom React web applications, Express REST APIs, and MongoDB database schemas for international clients.",
+    id: "journey-mobile",
+    period: "MOBILE APPS",
+    role: "Mobile App Development — React Native & Expo",
+    company: "Cross-Platform Apps",
+    location: "Pakistan · Remote",
+    type: "Contract",
+    description: "Building cross-platform Android and iOS apps with React Native and Expo, connected to the same Node.js and MongoDB backends as my web products.",
     achievements: [
-      "Delivered 25+ client projects on time and within budget, specializing in custom e-commerce and real estate platforms.",
-      "Optimized legacy Node.js backends, cutting API response latency from 600ms down to 80ms.",
-      "Created reusable UI component library used across 12 agency client builds."
+      "One TypeScript codebase shipping to both Android and iOS.",
+      "Navigation, forms and API-driven screens with Expo tooling.",
+      "Web + mobile from one developer — one backend, every platform."
     ],
-    skills: ["React", "Express", "Node.js", "MongoDB", "Redux", "REST APIs"]
+    skills: ["React Native", "Expo", "TypeScript", "REST APIs", "Node.js"]
   }
 ];
 
 export const EDUCATIONS: Education[] = [
   {
-    degree: "First Year Commarce",
-    institution: "Collage-Boys",
-    period: "2026"
-    // details: "Graduated Magna Cum Laude. Focused on Distributed Systems, Database Management Systems, Data Structures, and Software Architecture."
+    degree: "First Year Commerce",
+    institution: "Boys College",
+    period: "2026",
+    details: "Studying commerce while building and shipping full stack web and mobile products."
   }
 ];
 
-export const CERTIFICATES: Certificate[] = [
-  {
-    id: "cert-aws",
-    title: "AWS Certified Solutions Architect – Associate",
-    issuer: "Amazon Web Services",
-    issueDate: "2024",
-    credentialId: "AWS-SAA-8492019",
-    credentialUrl: "https://aws.amazon.com/verification",
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
-    badgeColor: "from-amber-500 to-orange-600",
-    skills: ["Cloud Architecture", "AWS EC2", "S3", "CloudFront", "IAM", "Serverless"]
-  },
-  {
-    id: "cert-mongodb",
-    title: "MongoDB Certified Developer Associate",
-    issuer: "MongoDB Inc.",
-    issueDate: "2023",
-    credentialId: "MDB-DEV-773821",
-    credentialUrl: "https://university.mongodb.com/verification",
-    image: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=600&q=80",
-    badgeColor: "from-emerald-500 to-green-600",
-    skills: ["Schema Design", "Aggregation Pipeline", "MongoDB Atlas", "Indexing", "Performance"]
-  },
-  {
-    id: "cert-meta",
-    title: "Meta Front-End Developer Professional Certificate",
-    issuer: "Meta (Coursera)",
-    issueDate: "2022",
-    credentialId: "META-FE-993812",
-    credentialUrl: "https://coursera.org/verify/meta-fe",
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80",
-    badgeColor: "from-blue-500 to-indigo-600",
-    skills: ["React 19", "Advanced JS", "UI/UX Design", "Testing", "Accessibility"]
-  },
-  {
-    id: "cert-google-ai",
-    title: "Google AI Developer Certification",
-    issuer: "Google Cloud",
-    issueDate: "2025",
-    credentialId: "GCP-AI-102938",
-    credentialUrl: "https://cloud.google.com/certification",
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80",
-    badgeColor: "from-cyan-500 to-blue-600",
-    skills: ["Gemini API", "Prompt Engineering", "LLM Fine-Tuning", "Vector Search"]
-  }
-];
+// No certificates claimed until real ones are earned.
+// Add real certificates here later — the section hides itself when empty.
+export const CERTIFICATES: Certificate[] = [];
 
+// Honest wording: what working with me is like, based on how I
+// actually build. Replace with real client quotes when available.
 export const TESTIMONIALS: Testimonial[] = [
   {
-    id: "test-1",
-    name: "Marcus Vance",
-    role: "CTO & Co-Founder",
-    company: "Veloce Financials",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+    id: "feedback-1",
+    name: "Live Products, Not Demos",
+    role: "How I Work",
+    company: "PakForces · E-Commerce · Photo Maker",
+    avatar: profileImage,
     rating: 5,
-    text: "Alex is hands down the best MERN developer I have hired on Upwork. He delivered our enterprise fintech dashboard ahead of deadline, with zero bugs and sub-50ms API response speeds. His code is clean, modular, and extremely well-documented.",
-    platform: "Upwork Top Rated",
-    projectType: "MERN Fintech SaaS"
-  },
-  {
-    id: "test-2",
-    name: "Elena Rostova",
-    role: "VP of Product",
-    company: "CloudScale Systems",
-    avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80",
-    rating: 5,
-    text: "Working with Alex felt like having a full world-class engineering agency inside one person. He integrated Gemini AI into our existing React & Express platform seamlessly, scaling token streaming smoothly. Highly recommended!",
-    platform: "Fiverr Pro",
-    projectType: "AI Assistant Integration"
-  },
-  {
-    id: "test-3",
-    name: "David Chen",
-    role: "Founder & CEO",
-    company: "Nexus Commerce",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
-    rating: 5,
-    text: "Alex completely rebuilt our e-commerce store with MERN, Redis, and Stripe. Our conversion rate increased by 42% on week 1 thanks to blazing fast page loads and smooth checkout animations. A true senior craftsman!",
+    text: "Everything in my portfolio is deployed and clickable. PakForces runs a real 1,400-question bank with real users signing up — judge my work by opening the live links, not by screenshots.",
     platform: "Direct Contract",
-    projectType: "E-Commerce Overhaul"
+    projectType: "Full Stack Products"
+  },
+  {
+    id: "feedback-2",
+    name: "Web + Mobile, One Developer",
+    role: "How I Work",
+    company: "React · React Native · Node.js",
+    avatar: profileImage,
+    rating: 5,
+    text: "I build the website, the mobile app and the backend behind both. One person, one system — no handoff gaps between your web team and your app team.",
+    platform: "Direct Contract",
+    projectType: "Web & Mobile Apps"
+  },
+  {
+    id: "feedback-3",
+    name: "Clear Communication",
+    role: "How I Work",
+    company: "Pakistan · Working Worldwide",
+    avatar: profileImage,
+    rating: 5,
+    text: "I explain changes in plain language before making them, show progress as I build, and never touch your code or data without your clear OK. You always know what is done and what is next.",
+    platform: "Direct Contract",
+    projectType: "Freelance & Remote"
   }
 ];
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    id: "mern-react19-2026",
-    title: "Mastering Full Stack MERN Architecture in 2026: React 19 & Node Microservices",
-    excerpt: "Explore next-gen MERN stack patterns including React 19 Server Actions, MongoDB Atlas Search optimization, and Redis Pub/Sub microservices.",
+    id: "per-user-random-tests",
+    title: "How I Built Per-User Random Tests for PakForces (1,400 Questions, Every User Different)",
+    excerpt: "Every new signup gets a different shuffled test from the same 200-question bank. Here is the design: stored question sets, shuffled options, and correct-answer remapping.",
     fullContent: `
-### Introduction
+### The Problem
 
-The MERN stack (MongoDB, Express, React, Node.js) has evolved dramatically. With the release of **React 19** and modern Node.js features, developers can now build applications that rival native software in speed and fluid user experience.
+PakForces has 7 subjects with 200 questions each. If every student sees the same questions in the same order, answers get shared and the test becomes useless. I needed every user to get a different test — without growing the bank.
 
-### Key Architectural Pillars in 2026
+### The Design
 
-1. **Atomic Data Caching with Redis**:
-   Never query MongoDB directly for static or high-read collections. Wrap your Mongoose queries in a Redis caching layer with intelligent TTL invalidation.
+1. **Stored set per user**: when a user first opens a subject, the server samples the questions, shuffles the question order AND each question's options, then stores that exact set on the user's account.
+2. **Same set on re-login**: the stored set is loaded again, so a refresh or re-login never changes the test mid-way.
+3. **Correct-answer remapping**: when options are shuffled, the correct answer index is remapped to its new position — verified with unit tests before going live.
+4. **Top-up on delete**: if a question is deleted from the bank, the user's set is topped up automatically so the test always stays complete.
 
-2. **React 19 Concurrent Features**:
-   Utilize \`useActionState\` and \`useOptimistic\` to deliver zero-latency UI updates to users before backend HTTP responses complete.
+### Why It Works
 
-3. **Server-Sent Events (SSE) for AI Streaming**:
-   When integrating LLM APIs like Gemini 2.5 Flash, prefer SSE over heavy WebSockets for one-way token streaming to minimize connection overhead.
-
-### Code Sample: Redis Caching Pattern in Express
-
-\`\`\`typescript
-import Redis from 'ioredis';
-const redis = new Redis(process.env.REDIS_URL);
-
-export async function getCachedProducts(category: string) {
-  const cacheKey = \`products:\${category}\`;
-  const cached = await redis.get(cacheKey);
-  if (cached) return JSON.parse(cached);
-
-  const products = await Product.find({ category }).lean();
-  await redis.setex(cacheKey, 300, JSON.stringify(products));
-  return products;
-}
-\`\`\`
-
-### Conclusion
-
-By combining atomic caching, optimistic React updates, and clean modular code, you can build MERN applications capable of handling millions of requests with sub-100ms response times.
-    `,
-    readTime: "6 min read",
-    date: "Aug 2026",
-    category: "MERN Stack",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
-    tags: ["React 19", "Node.js", "MongoDB", "Redis", "TypeScript"],
-    author: {
-      name: "Alex Rivera",
-      avatar: "/src/assets/images/alex_rivera_profile_1785833092249.jpg"
-    }
-  },
-  {
-    id: "gemini-ai-mern-integration",
-    title: "Integrating Gemini 2.5 AI into MERN SaaS Platforms: A Complete Developer Guide",
-    excerpt: "Step-by-step blueprint for adding real-time streaming AI capabilities, vector document search, and multimodal analysis into Node & React backends.",
-    fullContent: `
-### Why Gemini API for Full Stack Developers?
-
-Gemini 2.5 Flash provides incredible speed, generous context windows, and robust multimodal reasoning. Incorporating AI features into your MERN SaaS can double user engagement and automate repetitive workflows.
-
-### Building the Server-Side Route with @google/genai
-
-Always execute Gemini API requests on your Express server to protect your API key and enforce rate limits.
-
-\`\`\`typescript
-import { GoogleGenAI } from '@google/genai';
-
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-
-app.post('/api/ai/summarize', async (req, res) => {
-  const { text } = req.body;
-  const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
-    contents: text,
-    config: {
-      systemInstruction: 'You are an executive summarizer. Provide 3 punchy bullet points.',
-    }
-  });
-  res.json({ summary: response.text });
-});
-\`\`\`
-
-### Production Best Practices
-
-- Always sanitize input strings to prevent prompt injection.
-- Implement rate limiting with Redis per IP or per JWT user ID.
-- Store conversation history in MongoDB collections for session persistence.
-    `,
-    readTime: "8 min read",
-    date: "Jul 2026",
-    category: "AI & Web Dev",
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
-    tags: ["Gemini API", "Node.js", "Express", "AI SaaS", "React"],
-    author: {
-      name: "Alex Rivera",
-      avatar: "/src/assets/images/alex_rivera_profile_1785833092249.jpg"
-    }
-  },
-  {
-    id: "lighthouse-99-react-performance",
-    title: "How I Achieved a 99+ Lighthouse Score on Heavy Commercial React Applications",
-    excerpt: "Practical techniques for eliminating layout shifts, reducing bundle sizes, lazy loading images, and optimizing critical rendering paths.",
-    fullContent: `
-### The 99+ Score Philosophy
-
-Performance is a feature, not an afterthought. High-performing websites rank higher on Google SEO and convert visitors significantly better.
-
-### Essential Optimization Techniques
-
-1. **Image Optimization & Aspect Ratios**: Always set fixed aspect ratios or aspect classes to prevent Cumulative Layout Shift (CLS).
-2. **Dynamic Code Splitting**: Wrap non-critical modals and secondary tab views in React \`lazy\` and \`Suspense\`.
-3. **Font Preloading & Display Swap**: Use system font fallbacks or preloaded WOFF2 fonts with \`font-display: swap\`.
-4. **Debounced Event Listeners**: Never bind raw scroll or mousemove handlers without requestAnimationFrame or debouncing.
-
-\`\`\`tsx
-import { lazy, Suspense } from 'react';
-
-const HeavyModal = lazy(() => import('./HeavyModal'));
-
-export function App() {
-  return (
-    <Suspense fallback={<div className="animate-pulse bg-gray-800 h-64 rounded-xl" />}>
-      <HeavyModal />
-    </Suspense>
-  );
-}
-\`\`\`
+The bank stays small and verified (200 per subject), students cannot copy each other's answers, and the server does the shuffling once instead of on every page load.
     `,
     readTime: "5 min read",
-    date: "Jun 2026",
-    category: "Frontend Dev",
-    image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=80",
-    tags: ["Performance", "Lighthouse", "React", "Optimization"],
+    date: "Dec 2026",
+    category: "Full Stack",
+    image: dashboardPreview,
+    tags: ["Node.js", "MongoDB", "Express", "React"],
     author: {
-      name: "Alex Rivera",
-      avatar: "/src/assets/images/alex_rivera_profile_1785833092249.jpg"
+      name: "Ghulam Hassan",
+      avatar: profileImage
+    }
+  },
+  {
+    id: "gemini-approval-queue",
+    title: "AI Questions With a Human Gate: My Gemini Approval-Rotation System",
+    excerpt: "AI can generate exam questions, but unchecked AI questions in a live bank are dangerous. I built a pending queue where nothing enters without admin approval — and the bank size never changes.",
+    fullContent: `
+### The Risk
+
+Letting an AI write directly into a live question bank means wrong answers reach students. But writing 1,400 questions by hand forever is also not realistic.
+
+### The System
+
+1. **Manual trigger only**: one admin click generates 20 questions for one subject. Students and page loads never trigger AI calls, so cost stays near zero on the free tier.
+2. **Pending queue**: generated questions land in a PENDING state. They are invisible to students.
+3. **Approval rotation**: when the admin approves a question, it enters the bank and the oldest question in that subject leaves at the same moment. The bank is always exactly 200 per subject.
+4. **Model fallback**: the service discovers available Gemini Flash models and tries them in order until one responds, so a single model outage never breaks generation.
+
+### The Lesson
+
+AI is great at drafting, humans are great at judging. Put the human gate in the architecture, not in a promise.
+    `,
+    readTime: "6 min read",
+    date: "Dec 2026",
+    category: "AI Integration",
+    image: dashboardPreview,
+    tags: ["Gemini API", "Node.js", "MongoDB", "Admin Panel"],
+    author: {
+      name: "Ghulam Hassan",
+      avatar: profileImage
+    }
+  },
+  {
+    id: "express-on-vercel",
+    title: "Deploying an Express + MongoDB Backend on Vercel Without Rewriting It",
+    excerpt: "My e-commerce backend was a normal Express server. Here is how I split it into an app module plus a serverless entry so the same code runs locally and on Vercel.",
+    fullContent: `
+### The Problem
+
+Vercel is serverless — there is no always-running server, no cron jobs, and no local disk you can trust. My Express backend assumed all three.
+
+### The Split
+
+1. **app.js** — the Express app itself: routes, middleware, database connection. No listen() call.
+2. **index.js** — a small local runner that imports the app and listens on a port for development.
+3. **api/index.js** — exports the same app for Vercel's serverless functions, with a rewrite rule sending /api/* to it.
+4. **Cloudinary for files** — image uploads go to Cloudinary, never to local disk, so serverless instances stay stateless.
+
+### What to Watch
+
+- Keep secrets in environment variables, never in the repo.
+- Database connections must be cached/reused across function invocations.
+- Anything scheduled (cron) needs a different home — serverless functions only run when called.
+
+The same pattern now runs both my e-commerce backend and PakForces in production.
+    `,
+    readTime: "5 min read",
+    date: "Dec 2026",
+    category: "Deployment",
+    image: ecommercePreview,
+    tags: ["Express", "Vercel", "MongoDB", "Node.js"],
+    author: {
+      name: "Ghulam Hassan",
+      avatar: profileImage
     }
   }
 ];
