@@ -22,7 +22,7 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
   onClose,
   onSelectEstimate
 }) => {
-  const [selectedType, setSelectedType] = useState<'mern' | 'saas' | 'ecommerce' | 'api'>('mern');
+  const [selectedType, setSelectedType] = useState<'web' | 'mobile' | 'saas' | 'ecommerce' | 'api'>('web');
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([
     'auth', 'responsive', 'database'
   ]);
@@ -31,21 +31,22 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
   if (!isOpen) return null;
 
   const projectTypes = [
-    { id: 'mern', name: 'Custom MERN Web App', basePrice: 2200, time: '2 Weeks' },
-    { id: 'saas', name: 'AI SaaS & Admin Dashboard', basePrice: 2800, time: '3 Weeks' },
-    { id: 'ecommerce', name: 'MERN E-Commerce Store', basePrice: 3200, time: '3 Weeks' },
-    { id: 'api', name: 'REST & GraphQL Microservices', basePrice: 1500, time: '1 Week' }
+    { id: 'web', name: 'Full Stack Web App', basePrice: 500, time: '2-4 Weeks' },
+    { id: 'mobile', name: 'Mobile App (React Native / Expo)', basePrice: 600, time: '2-4 Weeks' },
+    { id: 'saas', name: 'SaaS Tool & Admin Dashboard', basePrice: 600, time: '2-4 Weeks' },
+    { id: 'ecommerce', name: 'E-Commerce Store', basePrice: 700, time: '3-4 Weeks' },
+    { id: 'api', name: 'REST API Backend', basePrice: 300, time: '1-2 Weeks' }
   ];
 
   const featureAddons = [
-    { id: 'auth', name: 'JWT & OAuth Authentication', price: 250 },
-    { id: 'responsive', name: 'Ultra-Responsive Luxury UI/UX', price: 300 },
-    { id: 'database', name: 'MongoDB Schema & Aggregation', price: 350 },
-    { id: 'stripe', name: 'Stripe Payments & Webhooks', price: 400 },
-    { id: 'ai', name: 'Gemini AI Chat / RAG Streaming', price: 500 },
-    { id: 'realtime', name: 'WebSockets Real-time Chat', price: 450 },
-    { id: 'redis', name: 'Redis Memory Cache Sub-50ms', price: 300 },
-    { id: 'cicd', name: 'Docker & GitHub Actions CI/CD', price: 250 }
+    { id: 'auth', name: 'Login / Signup & User Accounts', price: 100 },
+    { id: 'responsive', name: 'Premium Responsive UI Design', price: 150 },
+    { id: 'database', name: 'Admin Panel & Data Management', price: 200 },
+    { id: 'stripe', name: 'Online Payments Integration', price: 200 },
+    { id: 'ai', name: 'AI Features (Gemini API)', price: 250 },
+    { id: 'realtime', name: 'Real-time Chat / Notifications', price: 250 },
+    { id: 'redis', name: 'Image Uploads (Cloudinary)', price: 100 },
+    { id: 'cicd', name: 'Deployment & Launch Support', price: 100 }
   ];
 
   const toggleFeature = (id: string) => {

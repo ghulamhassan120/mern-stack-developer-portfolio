@@ -80,7 +80,7 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
     {
       id: 'nav-projects',
       title: 'Browse Projects',
-      subtitle: '9+ MERN, AI SaaS, and E-Commerce Case Studies',
+      subtitle: 'Live products: PakForces, E-Commerce, Photo Maker, Mobile Apps',
       icon: Briefcase,
       color: 'text-blue-400',
       action: () => {
@@ -91,7 +91,7 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
     {
       id: 'nav-skills',
       title: 'View Tech Stack & Skill Ratings',
-      subtitle: 'React 19, Node, Express, MongoDB, Redis, Gemini API',
+      subtitle: 'React, Next.js, Node, MongoDB, React Native, Expo',
       icon: Code2,
       color: 'text-cyan-400',
       action: () => {
@@ -101,23 +101,12 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
     },
     {
       id: 'nav-services',
-      title: 'Explore MERN Services & Pricing',
-      subtitle: 'Full Stack App Dev, REST APIs, Dashboards, Audits',
+      title: 'Explore Services & Pricing',
+      subtitle: 'Web Apps, Mobile Apps, E-Commerce, SaaS, APIs',
       icon: Layers,
       color: 'text-amber-400',
       action: () => {
         onNavigate('services');
-        onClose();
-      }
-    },
-    {
-      id: 'nav-certificates',
-      title: 'View Certifications',
-      subtitle: 'AWS, MongoDB, Meta, Google AI Credentials',
-      icon: Award,
-      color: 'text-rose-400',
-      action: () => {
-        onNavigate('certificates');
         onClose();
       }
     },

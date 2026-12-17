@@ -54,9 +54,8 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'skills', label: 'Skills' },
     { id: 'services', label: 'Services' },
     { id: 'projects', label: 'Projects' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'certificates', label: 'Certificates' },
-    { id: 'testimonials', label: 'Reviews' },
+    { id: 'experience', label: 'Journey' },
+    { id: 'testimonials', label: 'Why Me' },
     { id: 'blog', label: 'Articles' },
     { id: 'contact', label: 'Contact' },
   ];
@@ -88,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 GHULAMHASSAN
               </span>
               <span className="hidden sm:block text-[10px] font-mono text-cyan-400 tracking-widest uppercase">
-                MERN STACK DEVELOPOR
+                FULL STACK & MOBILE DEVELOPER
               </span>
             </div>
           </button>

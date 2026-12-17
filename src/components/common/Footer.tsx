@@ -25,12 +25,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       const now = new Date();
       setTime(
         now.toLocaleTimeString('en-US', {
-          timeZone: 'America/Los_Angeles',
+          timeZone: 'Asia/Karachi',
           hour: '2-digit',
           minute: '2-digit',
           second: '2-digit',
           hour12: true
-        }) + ' PST'
+        }) + ' PKT'
       );
     };
     updateTime();
@@ -63,17 +63,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </div>
 
             <p className="text-xs text-gray-400 leading-relaxed max-w-sm">
-              Full Stack MERN Developer crafting scalable web applications, enterprise-grade APIs, and AI-enhanced digital products for modern businesses.
+              Full Stack Developer & Mobile App Developer building live web products and React Native apps — from Pakistan, working worldwide.
             </p>
 
             <div className="flex items-center gap-4 text-xs font-mono text-gray-400 pt-2">
               <div className="flex items-center gap-1.5 text-emerald-400">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Operational • Q3/Q4 Open</span>
+                <span>Available for Freelance & Remote</span>
               </div>
               <div className="flex items-center gap-1.5 text-gray-400">
                 <Clock className="w-3.5 h-3.5 text-blue-400" />
-                <span>{time || '10:00 AM PST'}</span>
+                <span>{time || 'Pakistan Time'}</span>
               </div>
             </div>
           </div>
@@ -103,7 +103,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               Explore
             </h3>
             <ul className="space-y-2 text-xs text-gray-400">
-              {['experience', 'certificates', 'github', 'testimonials', 'blog', 'contact'].map((id) => (
+              {['experience', 'github', 'testimonials', 'blog', 'contact'].map((id) => (
                 <li key={id}>
                   <button
                     onClick={() => onNavigate(id as SectionId)}
@@ -154,7 +154,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
           <div className="flex items-center gap-1.5">
-            <span>© 2026 GHULAM HASSAN. Built with React 19, Express & Tailwind CSS.</span>
+            <span>© 2026 GHULAM HASSAN. Built with React, Express & Tailwind CSS.</span>
           </div>
 
           <button
