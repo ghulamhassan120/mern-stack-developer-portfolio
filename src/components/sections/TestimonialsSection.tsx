@@ -21,16 +21,16 @@ export const TestimonialsSection: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono mb-3">
             <Quote className="w-3.5 h-3.5" />
-            <span>CLIENT REVIEWS</span>
+            <span>WHY WORK WITH ME</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Trusted by CTOs & <br />
+            Why Clients Can <br />
             <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
-              International Founders
+              Trust My Work
             </span>
           </h2>
           <p className="mt-4 text-sm sm:text-base text-gray-400">
-            Read verified feedback from global startups, CTOs, and product leaders who hired Alex for full-stack contracts.
+            No invented reviews — here is exactly how I work, and every claim below can be checked by opening my live projects.
           </p>
         </div>
 

@@ -130,9 +130,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         {/* Custom Estimate Banner */}
         <div className="mt-12 p-8 rounded-3xl bg-gradient-to-r from-blue-900/40 via-purple-900/40 to-slate-900/40 border border-white/15 backdrop-blur-xl flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="text-lg font-bold text-white">Need a custom scope or enterprise quote?</h3>
+            <h3 className="text-lg font-bold text-white">Need a custom scope or exact quote?</h3>
             <p className="text-xs text-gray-300 mt-1 max-w-xl">
-              Use our interactive project cost estimator to select modules, API microservices, and delivery timeline for an instant quotation.
+              Use the interactive project cost estimator to pick your project type, features and timeline for an instant estimate.
             </p>
           </div>
 

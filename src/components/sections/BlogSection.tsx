@@ -18,11 +18,11 @@ export const BlogSection: React.FC = () => {
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
             Articles, Guides & <br />
             <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-400 bg-clip-text text-transparent">
-              MERN Architectural Blueprints
+              Lessons From Live Products
             </span>
           </h2>
           <p className="mt-4 text-sm sm:text-base text-gray-400">
-            In-depth developer guides covering React 19 performance, Node microservice scaling, Redis caching, and Gemini AI integrations.
+            Real engineering notes from building and deploying PakForces, my e-commerce store and AI features.
           </p>
         </div>
 

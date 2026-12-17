@@ -39,7 +39,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate, onOpenRe
             </span>
           </h2>
           <p className="mt-4 text-sm sm:text-base text-gray-400">
-            A deep-dive into my background, technical philosophy, and 7-year journey building high-performance web applications.
+            A deep-dive into my background, technical philosophy, and the live products I have built and deployed.
           </p>
         </div>
 
@@ -95,14 +95,14 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate, onOpenRe
                 {activeTab === 'bio' && (
                   <div className="space-y-3 animate-in fade-in duration-300">
                     <p>
-                      Over the past 7 years, I have architected and scaled over 120 web applications across fintech, e-commerce, healthcare, and artificial intelligence. My technical core centers around the MERN stack (MongoDB, Express, React, Node.js) paired with modern TypeScript, Redis caching, and Gemini AI.
+                      I am a full stack developer from Pakistan who builds complete products — not just demos. My live work includes PakForces Preparation (a test-prep portal with a 1,400-question bank and AI-generated questions), a full e-commerce store, and a Passport/CNIC Photo Maker SaaS tool. I also build cross-platform mobile apps with React Native and Expo.
                     </p>
                     <p>
-                      I operate with an agency-grade standard: pixel-perfect UI precision, sub-50ms server responses, 99.9% uptime guarantees, and clear asynchronous client communication.
+                      My standard is simple: everything I show is deployed and clickable, changes are explained in plain language before I make them, and your code and data are never touched without your clear OK.
                     </p>
                     <div className="pt-2 flex items-center gap-2 text-cyan-300 font-mono text-[11px]">
                       <Terminal className="w-3.5 h-3.5" />
-                      <span>Clean code • Test driven • Zero technical debt</span>
+                      <span>Live products • Clean code • Clear communication</span>
                     </div>
                   </div>
                 )}
@@ -153,9 +153,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate, onOpenRe
                   <Zap className="w-5 h-5" />
                 </div>
                 <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono">
-                  {DEVELOPER_INFO.experienceYears}+
+                  {DEVELOPER_INFO.liveProducts}
                 </div>
-                <div className="text-xs text-gray-400 mt-1">Years Full Stack Experience</div>
+                <div className="text-xs text-gray-400 mt-1">Live Products Deployed</div>
               </div>
 
               <div className="p-6 rounded-2xl bg-gradient-to-br from-purple-900/30 to-slate-900/40 border border-purple-500/20 backdrop-blur-md hover:border-purple-500/50 transition-all">
@@ -163,9 +163,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate, onOpenRe
                   <Code2 className="w-5 h-5" />
                 </div>
                 <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono">
-                  {DEVELOPER_INFO.completedProjects}+
+                  1,400
                 </div>
-                <div className="text-xs text-gray-400 mt-1">Production Projects Delivered</div>
+                <div className="text-xs text-gray-400 mt-1">Questions in PakForces Bank</div>
               </div>
 
               <div className="p-6 rounded-2xl bg-gradient-to-br from-cyan-900/30 to-slate-900/40 border border-cyan-500/20 backdrop-blur-md hover:border-cyan-500/50 transition-all">
@@ -173,9 +173,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate, onOpenRe
                   <Globe2 className="w-5 h-5" />
                 </div>
                 <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono">
-                  {DEVELOPER_INFO.happyClients}+
+                  Web + Mobile
                 </div>
-                <div className="text-xs text-gray-400 mt-1">Global Startups & Enterprises</div>
+                <div className="text-xs text-gray-400 mt-1">React & React Native / Expo</div>
               </div>
 
               <div className="p-6 rounded-2xl bg-gradient-to-br from-emerald-900/30 to-slate-900/40 border border-emerald-500/20 backdrop-blur-md hover:border-emerald-500/50 transition-all">
@@ -183,9 +183,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate, onOpenRe
                   <Award className="w-5 h-5" />
                 </div>
                 <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono">
-                  {DEVELOPER_INFO.clientSatisfaction}
+                  PK → World
                 </div>
-                <div className="text-xs text-gray-400 mt-1">5-Star Client Satisfaction Score</div>
+                <div className="text-xs text-gray-400 mt-1">Pakistan · Working Worldwide</div>
               </div>
             </div>
 
@@ -197,12 +197,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate, onOpenRe
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-gray-300">
                 {[
-                  "Sub-50ms REST & GraphQL API latency",
-                  "95+ Lighthouse Score Guaranteed",
-                  "100% Mobile & Touch Fluid Layouts",
-                  "Atomic Redis & MongoDB Caching Layer",
-                  "Full Type Safety with Strict TypeScript",
-                  "Clean Architecture & Microservices"
+                  "Live, deployed products you can click and test",
+                  "Web + mobile from one developer",
+                  "Fully responsive, mobile-first layouts",
+                  "Secure JWT auth & protected admin panels",
+                  "TypeScript across web and mobile",
+                  "Plain-language updates before every change"
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-center gap-2.5 p-2 rounded-lg bg-white/5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />

@@ -95,7 +95,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             }`}
           >
             <Monitor className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Simulated Live UI</span>
+            <span>Live Product</span>
           </button>
           <button
             onClick={() => setActiveTab('architecture')}
@@ -193,33 +193,37 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                   <div className="w-3 h-3 rounded-full bg-red-500" />
                   <div className="w-3 h-3 rounded-full bg-amber-500" />
                   <div className="w-3 h-3 rounded-full bg-emerald-500" />
-                  <span className="text-xs font-mono text-gray-400 ml-2">https://{project.id}.demo.app</span>
+                  <span className="text-xs font-mono text-gray-400 ml-2">{project.liveUrl}</span>
                 </div>
                 <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 text-[10px] font-mono rounded">
-                  ● Live Mock
+                  ● Live Product
                 </span>
               </div>
 
               {/* Interactive Mock Layout */}
               <div className="min-h-[280px] flex flex-col items-center justify-center space-y-4 p-8 bg-[#050816] rounded-xl border border-white/10">
                 <Sparkles className="w-10 h-10 text-cyan-400 animate-spin-slow" />
-                <h3 className="text-base font-bold text-white">{project.title} Interactive Interface</h3>
+                <h3 className="text-base font-bold text-white">{project.title} — Live Product</h3>
                 <p className="text-xs text-gray-400 max-w-md">
-                  Simulating production environment with MERN API endpoints, JWT token headers, and sub-50ms Redis cache streaming.
+                  This is a real deployed product. Open the live link below and test it yourself — sign up, click around, check the admin features described in the overview.
                 </p>
                 <div className="flex gap-3 pt-2">
-                  <button
-                    onClick={() => alert(`Simulating live API request to ${project.id} backend... Success (200 OK - 38ms)`)}
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
                     className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold"
                   >
-                    Test API Endpoint
-                  </button>
-                  <button
-                    onClick={() => alert(`Simulating Redis cache hit for ${project.id}... Cache Key Hit (TTL: 300s)`)}
+                    Open Live Product
+                  </a>
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
                     className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold"
                   >
-                    Test Redis Cache
-                  </button>
+                    View GitHub Code
+                  </a>
                 </div>
               </div>
             </div>
@@ -231,7 +235,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 System Data Flow & Architecture Pipeline
               </h3>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                {(project.architectureDiagram || ["Client App", "Express API", "Redis Cache", "MongoDB"]).map((step, idx, arr) => (
+                {(project.architectureDiagram || ["Client App", "Express API", "MongoDB"]).map((step, idx, arr) => (
                   <React.Fragment key={idx}>
                     <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 text-center w-full sm:w-auto">
                       <div className="text-[10px] text-cyan-400 font-mono">Step {idx + 1}</div>

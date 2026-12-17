@@ -34,13 +34,13 @@ export const SkillsSection: React.FC = () => {
             <span>TECHNICAL MATRIX</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Comprehensive MERN Stack <br />
+            Full Stack & Mobile <br />
             <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
               Tech Stack & Tooling
             </span>
           </h2>
           <p className="mt-4 text-sm sm:text-base text-gray-400">
-            Battle-tested expertise across modern frontend frameworks, backend microservices, caching layers, cloud deployments, and AI APIs.
+            The stack behind my live products: React and Next.js on the web, React Native & Expo on mobile, Node.js and MongoDB on the backend.
           </p>
         </div>
 
@@ -81,7 +81,7 @@ export const SkillsSection: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search skill (e.g. Redis, React)..."
+              placeholder="Search skill (e.g. Expo, React)..."
               className="w-full bg-white/5 border border-white/10 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
             />
           </div>
@@ -117,7 +117,7 @@ export const SkillsSection: React.FC = () => {
                             {skill.name}
                           </div>
                           <div className="text-[11px] text-gray-400 font-mono mt-0.5">
-                            {skill.experience} Experience
+                            {skill.experience}
                           </div>
                         </div>
 

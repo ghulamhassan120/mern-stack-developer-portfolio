@@ -1,34 +1,45 @@
-import React, { useState, useEffect } from 'react';
-import { GithubStatsData } from '../../types';
-import { Github, GitCommit, Star, GitFork, Code2, Flame, Award } from 'lucide-react';
+import React from 'react';
+import { Github, Code2, ExternalLink, Globe } from 'lucide-react';
+import { DEVELOPER_INFO } from '../../data/portfolioData';
+
+// Real repositories only. Edit this list in one place when new
+// public repos are added. No invented stars/forks/stats.
+const REAL_REPOS = [
+  {
+    name: 'Full-Stack-PakForces',
+    language: 'JavaScript',
+    description:
+      'PakForces Preparation — Pakistan Army/Navy/Air Force test-prep portal. React + Express + MongoDB, 1,400-question bank, per-user shuffled tests, Gemini AI question panel.',
+    repoUrl: 'https://github.com/ghulamhassan120/Full-Stack-PakForces',
+    liveUrl: 'https://pakforces.vercel.app',
+  },
+  {
+    name: 'E-cormarce',
+    language: 'JavaScript',
+    description:
+      'Full stack e-commerce store — React frontend, Express + MongoDB backend, Cloudinary image uploads, JWT authentication. Backend live on Vercel.',
+    repoUrl: 'https://github.com/ghulamhassan120/E-cormarce',
+    liveUrl: 'https://e-cormarce-6x3m.vercel.app',
+  },
+  {
+    name: 'mern-stack-developer-portfolio',
+    language: 'TypeScript',
+    description:
+      'This portfolio website — React, TypeScript and Tailwind CSS with a command menu, project estimator and AI assistant.',
+    repoUrl: 'https://github.com/ghulamhassan120/mern-stack-developer-portfolio',
+    liveUrl: 'https://ghulamhassan.vercel.app',
+  },
+  {
+    name: 'Agentic-ai',
+    language: 'Python',
+    description:
+      'AI agents project — experimenting with LLM-powered agents and automation workflows.',
+    repoUrl: 'https://github.com/ghulamhassan120/Agentic-ai',
+    liveUrl: 'https://github.com/ghulamhassan120/Agentic-ai',
+  },
+];
 
 export const GitHubSection: React.FC = () => {
-  const [stats, setStats] = useState<GithubStatsData | null>(null);
-
-  useEffect(() => {
-    fetch('/api/github-stats')
-      .then((res) => res.json())
-      .then((data) => setStats(data))
-      .catch((err) => console.error("Error fetching github stats:", err));
-  }, []);
-
-  // Generate 52 weeks x 7 days simulated contribution blocks
-  const contributionGrid = Array.from({ length: 140 }, (_, i) => {
-    const intensity = [0, 0, 1, 2, 3, 4, 2, 1, 3, 4][i % 10];
-    return intensity;
-  });
-
-  const getCellColor = (level: number) => {
-    switch (level) {
-      case 0: return 'bg-white/5';
-      case 1: return 'bg-emerald-900/60';
-      case 2: return 'bg-emerald-700/80';
-      case 3: return 'bg-emerald-500';
-      case 4: return 'bg-emerald-300 shadow-[0_0_6px_#6EE7B7]';
-      default: return 'bg-white/5';
-    }
-  };
-
   return (
     <section id="github" className="py-24 relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -39,78 +50,57 @@ export const GitHubSection: React.FC = () => {
             <span>OPEN SOURCE & REPOS</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            GitHub Activity & <br />
+            My Code on GitHub & <br />
             <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
-              Contribution Graph
+              Real Repositories
             </span>
           </h2>
           <p className="mt-4 text-sm sm:text-base text-gray-400">
-            Real-time open-source repositories, commit activity metrics, and language statistics.
+            The actual code behind my live products — open any repository and read it yourself.
           </p>
         </div>
 
-        {/* Contribution Graph Box */}
-        <div className="p-8 rounded-3xl bg-[#080c2a] border border-white/10 shadow-2xl space-y-6 mb-12">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
-            <div className="flex items-center gap-3">
-              <Github className="w-6 h-6 text-purple-400" />
+        {/* Profile Card */}
+        <div className="p-8 rounded-3xl bg-[#080c2a] border border-white/10 shadow-2xl mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <img
+                src={DEVELOPER_INFO.profileImage}
+                alt={DEVELOPER_INFO.name}
+                className="w-16 h-16 rounded-2xl object-cover border border-purple-400/30 shadow-lg"
+                referrerPolicy="no-referrer"
+              />
               <div>
                 <h3 className="text-base font-bold text-white">@ghulamhassan120 on GitHub</h3>
                 <p className="text-xs text-gray-400 font-mono">
-                  {stats ? `${stats.totalContributions} Contributions in 2026` : '2,480 Contributions'}
+                  Full Stack & Mobile App Developer · Pakistan
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 text-xs font-mono">
-              <div className="flex items-center gap-1.5 text-amber-400">
-                <Flame className="w-4 h-4" />
-                <span>42 Day Streak</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-purple-400">
-                <Star className="w-4 h-4" />
-                <span>582 Stars</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Contribution Grid */}
-          <div>
-            <div className="text-xs font-mono text-gray-400 mb-3 flex items-center justify-between">
-              <span>Commit Activity Heatmap</span>
-              <div className="flex items-center gap-1 text-[10px]">
-                <span>Less</span>
-                <span className="w-2.5 h-2.5 rounded bg-white/5" />
-                <span className="w-2.5 h-2.5 rounded bg-emerald-900/60" />
-                <span className="w-2.5 h-2.5 rounded bg-emerald-700/80" />
-                <span className="w-2.5 h-2.5 rounded bg-emerald-500" />
-                <span className="w-2.5 h-2.5 rounded bg-emerald-300" />
-                <span>More</span>
-              </div>
-            </div>
-
-            <div className="grid grid-flow-col grid-rows-7 gap-1.5 overflow-x-auto custom-scrollbar p-2 bg-black/40 rounded-2xl border border-white/5">
-              {contributionGrid.map((level, idx) => (
-                <div
-                  key={idx}
-                  className={`w-3.5 h-3.5 rounded-sm ${getCellColor(level)} transition-transform hover:scale-125 cursor-pointer`}
-                  title={`Day ${idx + 1}: ${level * 3} commits`}
-                />
-              ))}
-            </div>
+            <a
+              href={DEVELOPER_INFO.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-bold text-xs shadow-lg shadow-purple-600/30 transition-all self-start sm:self-auto"
+            >
+              <Github className="w-4 h-4" />
+              <span>View GitHub Profile</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
 
-        {/* Top Repositories Grid */}
+        {/* Real Repositories Grid */}
         <div>
           <h3 className="text-sm font-mono uppercase tracking-widest text-cyan-400 font-bold mb-6">
             Featured GitHub Repositories
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {(stats?.recentRepos || []).map((repo, idx) => (
+            {REAL_REPOS.map((repo) => (
               <div
-                key={idx}
+                key={repo.name}
                 className="p-6 rounded-2xl bg-[#080d2a] border border-white/10 hover:border-purple-500/40 transition-all duration-300 group hover:-translate-y-1"
               >
                 <div className="flex items-start justify-between">
@@ -129,15 +119,25 @@ export const GitHubSection: React.FC = () => {
                   {repo.description}
                 </p>
 
-                <div className="mt-4 pt-4 border-t border-white/10 flex items-center gap-4 text-xs font-mono text-gray-400">
-                  <span className="flex items-center gap-1 text-amber-300">
-                    <Star className="w-3.5 h-3.5" />
-                    <span>{repo.stars}</span>
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <GitFork className="w-3.5 h-3.5" />
-                    <span>{repo.forks}</span>
-                  </span>
+                <div className="mt-4 pt-4 border-t border-white/10 flex items-center gap-4 text-xs font-mono">
+                  <a
+                    href={repo.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-1.5 text-purple-300 hover:text-purple-200 font-bold"
+                  >
+                    <Github className="w-3.5 h-3.5" />
+                    <span>View Code</span>
+                  </a>
+                  <a
+                    href={repo.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-1.5 text-cyan-300 hover:text-cyan-200 font-bold"
+                  >
+                    <Globe className="w-3.5 h-3.5" />
+                    <span>Live Site</span>
+                  </a>
                 </div>
               </div>
             ))}

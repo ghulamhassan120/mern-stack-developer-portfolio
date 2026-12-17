@@ -22,7 +22,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const categories = ['All', 'MERN Full Stack', 'AI & Cloud', 'E-Commerce', 'Admin Dashboards'];
+  const categories = ['All', 'Web Apps', 'Mobile Apps', 'SaaS', 'E-Commerce'];
 
   const filteredProjects = PROJECTS.filter((proj) => {
     const matchesCategory = selectedCategory === 'All' || proj.category === selectedCategory;
@@ -48,11 +48,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
             Featured Case Studies & <br />
             <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-400 bg-clip-text text-transparent">
-              MERN Stack Architecture
+              Live Products I Built
             </span>
           </h2>
           <p className="mt-4 text-sm sm:text-base text-gray-400">
-            Real-world enterprise web applications built with React 19, Express, Node.js, MongoDB Atlas, Redis, and Gemini AI.
+            Real products I built and deployed — open the live links and test them yourself. React, Node.js, MongoDB, React Native & Expo.
           </p>
         </div>
 
@@ -60,7 +60,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
         {featuredProjects.length > 0 && selectedCategory === 'All' && !searchQuery && (
           <div className="mb-16">
             <div className="text-xs font-mono uppercase tracking-widest text-cyan-400 font-bold mb-4 flex items-center gap-2">
-              <Sparkles className="w-4 h-4" /> Flagship Case Study
+              <Sparkles className="w-4 h-4" /> Flagship Live Product
             </div>
 
             <div className="p-8 rounded-3xl bg-[#080d2c] border border-blue-500/30 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center overflow-hidden relative group">

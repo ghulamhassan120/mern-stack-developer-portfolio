@@ -29,8 +29,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    subject: 'Full Stack MERN Web Application',
-    budget: initialEstimateAmount ? `$${initialEstimateAmount}` : '$3k - $5k',
+    subject: 'Full Stack Web Application',
+    budget: initialEstimateAmount ? `$${initialEstimateAmount}` : '$500 - $1k',
     message: initialEstimateSummary ? `Hi GHULAM,\n\nI generated this estimated project scope:\n${initialEstimateSummary}\n\nLet's schedule a call to discuss timeline!` : ''
   });
 
@@ -62,8 +62,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       setFormData({
         name: '',
         email: '',
-        subject: 'Full Stack MERN Web Application',
-        budget: '$3k - $5k',
+        subject: 'Full Stack Web Application',
+        budget: '$500 - $1k',
         message: ''
       });
     } catch (err) {
@@ -90,7 +90,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             </span>
           </h2>
           <p className="mt-4 text-sm sm:text-base text-gray-400">
-            Available for high-impact full-stack contracts, fractional tech lead roles, and technical consultancies.
+            Available for freelance projects and remote roles — web apps, mobile apps, e-commerce and SaaS tools.
           </p>
         </div>
 
@@ -100,7 +100,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             <div className="p-8 rounded-3xl bg-[#080d2a] border border-white/10 shadow-2xl space-y-6">
               <h3 className="text-lg font-bold text-white">Direct Channels</h3>
               <p className="text-xs text-gray-400 leading-relaxed">
-                Send a direct email or connect on social platforms. GHULAM HASSAN responds to all technical inquiries within 4-6 hours.
+                Send a direct email, message on WhatsApp, or connect on GitHub and LinkedIn. I reply to every serious inquiry.
               </p>
 
               <div className="space-y-4 pt-2">
@@ -118,7 +118,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </a>
 
                 <a
-                  href={DEVELOPER_INFO.whatsapp}
+                  href={DEVELOPER_INFO.whatsappLink}
+                  target="_blank"
+                  rel="noreferrer"
                   className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-emerald-500/50 transition-all text-xs"
                 >
                   <div className="p-2.5 rounded-xl bg-emerald-500/20 text-emerald-400">
@@ -143,7 +145,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
               {/* Social Channels Dock */}
               <div className="pt-4 border-t border-white/10">
-                <div className="text-xs font-mono text-gray-400 mb-3 uppercase">Freelance Profiles</div>
+                <div className="text-xs font-mono text-gray-400 mb-3 uppercase">Profiles</div>
                 <div className="flex items-center gap-2">
                   <a
                     href={DEVELOPER_INFO.github}
@@ -164,20 +166,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <Linkedin className="w-4 h-4" />
                   </a>
                   <a
-                    href={DEVELOPER_INFO.upwork}
+                    href={DEVELOPER_INFO.whatsappLink}
                     target="_blank"
                     rel="noreferrer"
                     className="px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold"
                   >
-                    Upwork Top Rated
-                  </a>
-                  <a
-                    href={DEVELOPER_INFO.fiverr}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-3 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-bold"
-                  >
-                    Fiverr Pro
+                    WhatsApp
                   </a>
                 </div>
               </div>
@@ -240,12 +234,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                         className="w-full bg-[#050816] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500"
                       >
-                        <option value="Full Stack MERN Web Application">Full Stack MERN Web Application</option>
-                        <option value="Custom REST & GraphQL APIs">Custom REST & GraphQL APIs</option>
-                        <option value="AI SaaS Integration (Gemini)">AI SaaS Integration (Gemini)</option>
-                        <option value="E-Commerce Platform & Stripe">E-Commerce Platform & Stripe</option>
-                        <option value="Enterprise Admin Dashboard">Enterprise Admin Dashboard</option>
-                        <option value="Code Audit & Performance Tuning">Code Audit & Performance Tuning</option>
+                        <option value="Full Stack Web Application">Full Stack Web Application</option>
+                        <option value="Mobile App (React Native / Expo)">Mobile App (React Native / Expo)</option>
+                        <option value="E-Commerce Store">E-Commerce Store</option>
+                        <option value="SaaS Tool / Dashboard">SaaS Tool / Dashboard</option>
+                        <option value="REST API Backend">REST API Backend</option>
+                        <option value="Fix & Improve Existing App">Fix & Improve Existing App</option>
                       </select>
                     </div>
 
@@ -256,10 +250,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                         className="w-full bg-[#050816] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500"
                       >
+                        <option value="Under $500">Under $500 USD</option>
+                        <option value="$500 - $1k">$500 - $1,000 USD</option>
                         <option value="$1k - $3k">$1,000 - $3,000 USD</option>
-                        <option value="$3k - $5k">$3,000 - $5,000 USD</option>
-                        <option value="$5k - $10k">$5,000 - $10,000 USD</option>
-                        <option value="$10k+">$10,000+ USD (Enterprise Scope)</option>
+                        <option value="$3k+">$3,000+ USD</option>
                       </select>
                     </div>
                   </div>

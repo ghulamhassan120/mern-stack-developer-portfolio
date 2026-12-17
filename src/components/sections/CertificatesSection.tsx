@@ -6,6 +6,9 @@ import { Award, ExternalLink, ShieldCheck, CheckCircle2, X } from 'lucide-react'
 export const CertificatesSection: React.FC = () => {
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
 
+  // Hidden until real certificates are added in portfolioData.ts
+  if (CERTIFICATES.length === 0) return null;
+
   return (
     <section id="certificates" className="py-24 relative z-10 bg-[#040614]/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

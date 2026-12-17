@@ -27,10 +27,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenEstimate
 }) => {
   const titles = [
-    "Full Stack MERN Architect",
-    "React 19 & Node.js Specialist",
-    "AI & Cloud SaaS Engineer",
-    "High-Scale API Craftsman"
+    "Full Stack Developer",
+    "Mobile App Developer — React Native & Expo",
+    "React, Next.js & Node.js",
+    "Builder of Live Products"
   ];
 
   const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
@@ -76,7 +76,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* Status Pill */}
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono tracking-wide shadow-[0_0_15px_rgba(16,185,129,0.2)]">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <span>Available for Q3/Q4 Contracts & Advisory</span>
+              <span>{DEVELOPER_INFO.availability}</span>
             </div>
 
             {/* Title & Typing Effect */}
@@ -145,16 +145,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* Highlights Grid */}
             <div className="pt-6 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
               <div className="text-center lg:text-left">
-                <div className="text-2xl font-black text-white font-mono">7+</div>
-                <div className="text-[11px] text-gray-400">Years Experience</div>
+                <div className="text-2xl font-black text-white font-mono">3</div>
+                <div className="text-[11px] text-gray-400">Live Products</div>
               </div>
               <div className="text-center lg:text-left">
-                <div className="text-2xl font-black text-cyan-400 font-mono">120+</div>
-                <div className="text-[11px] text-gray-400">Completed Projects</div>
+                <div className="text-2xl font-black text-cyan-400 font-mono">Web + Mobile</div>
+                <div className="text-[11px] text-gray-400">One Developer</div>
               </div>
               <div className="text-center lg:text-left">
-                <div className="text-2xl font-black text-purple-400 font-mono">99.8%</div>
-                <div className="text-[11px] text-gray-400">Client Rating</div>
+                <div className="text-2xl font-black text-purple-400 font-mono">MERN + RN</div>
+                <div className="text-[11px] text-gray-400">React Native & Expo</div>
               </div>
             </div>
           </div>
@@ -174,11 +174,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   referrerPolicy="no-referrer"
                 />
 
-                {/* Floating Badge 1: Upwork Top Rated */}
+                {/* Floating Badge 1: Live Products */}
                 <div className="absolute top-4 left-4 bg-[#050816]/90 border border-emerald-500/40 rounded-xl px-3 py-1.5 backdrop-blur-md flex items-center gap-2 shadow-xl animate-bounce-slow">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   <div className="text-[11px] font-mono text-white font-bold">
-                    Upwork Top Rated Plus
+                    3 Live Products Deployed
                   </div>
                 </div>
 
@@ -186,8 +186,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <div className="absolute bottom-4 right-4 bg-[#050816]/90 border border-blue-500/40 rounded-xl px-3.5 py-2 backdrop-blur-md flex items-center gap-2.5 shadow-xl">
                   <Zap className="w-4 h-4 text-amber-400" />
                   <div>
-                    <div className="text-[10px] text-gray-400 font-mono">API Latency</div>
-                    <div className="text-xs font-bold text-cyan-300 font-mono">&lt; 45ms Avg</div>
+                    <div className="text-[10px] text-gray-400 font-mono">Question Bank</div>
+                    <div className="text-xs font-bold text-cyan-300 font-mono">1,400 Questions</div>
                   </div>
                 </div>
               </div>
