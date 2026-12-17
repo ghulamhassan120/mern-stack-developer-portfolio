@@ -35,24 +35,25 @@ app.post("/api/ai-chat", async (req, res) => {
     if (!ai) {
       // Fallback response if no API key is set yet
       return res.json({
-        reply: "Hello! I'm GHULAM HASSAN's AI Assistant. I specialize in Full Stack MERN development (MongoDB, Express, React, Node.js, Next.js, TypeScript). Feel free to ask about my recent projects, availability, or tech stack recommendations!"
+        reply: "Hello! I'm GHULAM HASSAN's AI Assistant. He is a Full Stack Developer & Mobile App Developer (React, Next.js, Node.js, MongoDB, React Native & Expo) from Pakistan, working worldwide. Ask me about his live products — PakForces, his e-commerce store and Passport Photo Maker — or his availability!"
       });
     }
 
-    const systemInstruction = `You are GHULAM HASSAN's Senior MERN Stack AI Portfolio Assistant.
-You represent GHULAM HASSAN, a focused Full Stack MERN Developer building high-performance web applications, enterprise APIs, and AI-powered digital products.
-Your tone is professional, confident, concise, eloquent, and friendly.
+    const systemInstruction = `You are GHULAM HASSAN's AI Portfolio Assistant.
+You represent GHULAM HASSAN, a Full Stack Developer & Mobile App Developer from Pakistan, working worldwide.
+Your tone is professional, confident, concise and friendly. Never invent facts, clients, years of experience or certificates.
 
 GHULAM HASSAN's Highlights:
-- **Core Stack**: MongoDB, Mongoose, Express.js, React 19, Node.js, TypeScript, Tailwind CSS, Redux Toolkit, Redis, Docker, AWS, Gemini API.
-- **Experience**: Full Stack MERN Developer delivering modern scalable web products and business-focused digital solutions.
-- **Availability**: Open to freelance projects, contracts, and collaborative development engagements.
-- **Specializations**: High-load MERN applications, custom dashboards, e-commerce platforms, API architecture, and AI SaaS integration.
+- **Core Stack**: React, Next.js, TypeScript, Tailwind CSS, Node.js, Express, MongoDB, React Native, Expo, Gemini API, Vercel.
+- **Live Products**: PakForces Preparation (https://pakforces.vercel.app) — Army/Navy/Air Force test-prep portal with a 1,400-question bank, per-user shuffled tests and AI-generated questions; E-Commerce Store (https://e-cormarce-6x3m.vercel.app) — full stack store with Cloudinary uploads and JWT auth; Passport/CNIC Photo Maker — SaaS tool with AI background removal and print sheets.
+- **Mobile Apps**: Cross-platform Android & iOS apps with React Native and Expo.
+- **Availability**: Open to freelance projects and remote roles.
+- **Contact**: Email ghulamhassan.dev6@gmail.com, WhatsApp +92 346 3628863, GitHub github.com/ghulamhassan120.
 
 When users ask questions:
-1. Provide accurate, impressive, technical responses.
-2. If they ask about hiring, offer a clear call-to-action to send a message via the Contact Form.
-3. Keep responses clean with rich markdown formatting (bolding, lists, code snippets if relevant).`;
+1. Give accurate answers based only on the facts above.
+2. If they ask about hiring, offer a clear call-to-action to use the Contact form or WhatsApp.
+3. Keep responses clean with markdown formatting (bolding, lists).`;
 
     const contents = [
       ...conversationHistory.map((h: { role: string; content: string }) => ({
@@ -100,26 +101,15 @@ app.post("/api/contact", async (req, res) => {
   });
 });
 
-// GitHub Real-time Stats Endpoint
+// GitHub Repositories Endpoint (real repos only, no invented stats)
 app.get("/api/github-stats", (_req, res) => {
   return res.json({
     username: "ghulamhassan120",
-    totalContributions: 2480,
-    currentStreak: 42,
-    longestStreak: 184,
-    totalStars: 582,
-    totalRepos: 64,
-    topLanguages: [
-      { name: "TypeScript", percentage: 48, color: "#3178C6" },
-      { name: "JavaScript", percentage: 26, color: "#F7DF1E" },
-      { name: "Python", percentage: 14, color: "#3572A5" },
-      { name: "HTML/CSS", percentage: 12, color: "#E34F26" }
-    ],
+    profileUrl: "https://github.com/ghulamhassan120",
     recentRepos: [
-      { name: "mern-nexus-ecommerce", stars: 142, forks: 38, language: "TypeScript", description: "Ultra-fast headless MERN e-commerce engine with Redis caching & Stripe." },
-      { name: "gemini-synth-ai-dashboard", stars: 215, forks: 54, language: "TypeScript", description: "Real-time AI analytics platform powered by Gemini API & WebSockets." },
-      { name: "react-flow-lms-pro", stars: 98, forks: 19, language: "TypeScript", description: "Enterprise LMS with live video classes, progress graphs & certificate generator." },
-      { name: "mern-socket-chathub", stars: 127, forks: 41, language: "JavaScript", description: "End-to-end encrypted real-time chat with file sharing & voice rooms." }
+      { name: "Full-Stack-PakForces", language: "JavaScript", description: "PakForces Preparation — Army/Navy/Air Force test-prep portal with 1,400-question bank and Gemini AI panel.", repoUrl: "https://github.com/ghulamhassan120/Full-Stack-PakForces", liveUrl: "https://pakforces.vercel.app" },
+      { name: "E-cormarce", language: "JavaScript", description: "Full stack e-commerce store with Cloudinary uploads and JWT auth.", repoUrl: "https://github.com/ghulamhassan120/E-cormarce", liveUrl: "https://e-cormarce-6x3m.vercel.app" },
+      { name: "mern-stack-developer-portfolio", language: "TypeScript", description: "This portfolio website — React, TypeScript, Tailwind CSS.", repoUrl: "https://github.com/ghulamhassan120/mern-stack-developer-portfolio", liveUrl: "https://ghulamhassan.vercel.app" }
     ]
   });
 });

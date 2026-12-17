@@ -1,20 +1,28 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Ghulam Hassan — Full Stack & Mobile App Developer Portfolio
 
-# Run and deploy your AI Studio app
+Live: https://ghulamhassan.vercel.app/
 
-This contains everything you need to run your app locally.
+Portfolio of **Ghulam Hassan**, Full Stack Developer & Mobile App Developer
+from Pakistan, working worldwide.
 
-View your app in AI Studio: https://ai.studio/apps/65f41ac6-2e8f-4acc-bfcf-f6b08b104467
+- **Web:** React, Next.js, TypeScript, Tailwind CSS, Node.js, Express, MongoDB
+- **Mobile:** React Native & Expo (Android + iOS, one codebase)
+- **Live products:** [PakForces Preparation](https://pakforces.vercel.app) ·
+  [E-Commerce Store](https://e-cormarce-6x3m.vercel.app) ·
+  Passport/CNIC Photo Maker
 
 ## Run Locally
 
-**Prerequisites:**  Node.js
-
+**Prerequisites:** Node.js
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+2. Optional: set `GEMINI_API_KEY` in `.env.local` for the AI assistant
 3. Run the app:
    `npm run dev`
+
+## Editing Content
+
+Everything (photo, WhatsApp, LinkedIn, projects, services, reviews)
+is edited from **one file**: `src/data/portfolioData.ts`.
+Profile photo: replace `src/assets/images/profile.jpg`.
