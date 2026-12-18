@@ -11,7 +11,6 @@ import { Footer } from './components/common/Footer';
 import { HeroSection } from './components/sections/HeroSection';
 import { AboutSection } from './components/sections/AboutSection';
 import { SkillsSection } from './components/sections/SkillsSection';
-import { ServicesSection } from './components/sections/ServicesSection';
 import { ProjectsSection } from './components/sections/ProjectsSection';
 import { ProjectModal } from './components/sections/ProjectModal';
 import { ExperienceSection } from './components/sections/ExperienceSection';
@@ -30,7 +29,7 @@ export default function App() {
   useEffect(() => {
     const handleScroll = () => {
       const sections: SectionId[] = [
-        'home', 'about', 'skills', 'services', 'projects',
+        'home', 'about', 'skills', 'projects',
         'experience', 'certificates', 'github', 'testimonials', 'blog', 'contact'
       ];
 
@@ -91,9 +90,6 @@ export default function App() {
 
         <SkillsSection />
 
-        <ServicesSection
-          onNavigate={handleNavigate}
-        />
 
         <ProjectsSection
           onSelectProject={(project) => setSelectedProjectModal(project)}
