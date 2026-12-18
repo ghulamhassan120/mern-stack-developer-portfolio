@@ -218,38 +218,6 @@ export const ContactSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-mono text-gray-300 mb-1">Project Category</label>
-                      <select
-                        value={formData.subject}
-                        onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full bg-[#050816] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500"
-                      >
-                        <option value="Full Stack Web Application">Full Stack Web Application</option>
-                        <option value="Mobile App (React Native / Expo)">Mobile App (React Native / Expo)</option>
-                        <option value="E-Commerce Store">E-Commerce Store</option>
-                        <option value="SaaS Tool / Dashboard">SaaS Tool / Dashboard</option>
-                        <option value="REST API Backend">REST API Backend</option>
-                        <option value="Fix & Improve Existing App">Fix & Improve Existing App</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-mono text-gray-300 mb-1">Estimated Budget</label>
-                      <select
-                        value={formData.budget}
-                        onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                        className="w-full bg-[#050816] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500"
-                      >
-                        <option value="Under $500">Under $500 USD</option>
-                        <option value="$500 - $1k">$500 - $1,000 USD</option>
-                        <option value="$1k - $3k">$1,000 - $3,000 USD</option>
-                        <option value="$3k+">$3,000+ USD</option>
-                      </select>
-                    </div>
-                  </div>
-
                   <div>
                     <label className="block text-xs font-mono text-gray-300 mb-1">Project Details *</label>
                     <textarea
