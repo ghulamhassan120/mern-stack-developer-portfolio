@@ -52,7 +52,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About' },
     { id: 'skills', label: 'Skills' },
-    { id: 'services', label: 'Services' },
     { id: 'projects', label: 'Projects' },
     { id: 'experience', label: 'Journey' },
     { id: 'testimonials', label: 'Why Me' },
