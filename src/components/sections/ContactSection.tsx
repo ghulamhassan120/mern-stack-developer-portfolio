@@ -17,21 +17,13 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
-interface ContactSectionProps {
-  initialEstimateSummary?: string;
-  initialEstimateAmount?: number;
-}
-
-export const ContactSection: React.FC<ContactSectionProps> = ({
-  initialEstimateSummary,
-  initialEstimateAmount
-}) => {
+export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: 'Full Stack Web Application',
-    budget: initialEstimateAmount ? `$${initialEstimateAmount}` : '$500 - $1k',
-    message: initialEstimateSummary ? `Hi GHULAM,\n\nI generated this estimated project scope:\n${initialEstimateSummary}\n\nLet's schedule a call to discuss timeline!` : ''
+    budget: '$500 - $1k',
+    message: ''
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);

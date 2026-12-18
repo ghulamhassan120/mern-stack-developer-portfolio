@@ -11,19 +11,16 @@ import {
   ChevronDown,
   Code2,
   Terminal,
-  Calculator
 } from 'lucide-react';
 
 interface HeroSectionProps {
   onNavigate: (section: SectionId) => void;
   onOpenResume: () => void;
-  onOpenEstimate: () => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onNavigate,
   onOpenResume,
-  onOpenEstimate
 }) => {
   const titles = [
     "Full Stack Developer",
@@ -128,16 +125,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               >
                 <Download className="w-4 h-4 text-emerald-400" />
                 <span>Resume CV</span>
-              </button>
-
-              <button
-                onClick={onOpenEstimate}
-                className="px-4 py-3.5 rounded-xl bg-purple-500/10 border border-purple-500/30 hover:bg-purple-500/20 text-purple-300 font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-all"
-                title="Calculate project budget"
-                id="hero-estimate-btn"
-              >
-                <Calculator className="w-4 h-4 text-purple-400" />
-                <span>Estimate Project</span>
               </button>
             </div>
 

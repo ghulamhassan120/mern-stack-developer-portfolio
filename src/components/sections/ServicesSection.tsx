@@ -16,12 +16,10 @@ import {
 
 interface ServicesSectionProps {
   onNavigate: (section: SectionId) => void;
-  onOpenEstimate: () => void;
 }
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({
   onNavigate,
-  onOpenEstimate
 }) => {
   const getServiceIcon = (iconName: string) => {
     switch (iconName) {
@@ -125,24 +123,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Custom Estimate Banner */}
-        <div className="mt-12 p-8 rounded-3xl bg-gradient-to-r from-blue-900/40 via-purple-900/40 to-slate-900/40 border border-white/15 backdrop-blur-xl flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div>
-            <h3 className="text-lg font-bold text-white">Need a custom scope or exact quote?</h3>
-            <p className="text-xs text-gray-300 mt-1 max-w-xl">
-              Use the interactive project cost estimator to pick your project type, features and timeline for an instant estimate.
-            </p>
-          </div>
-
-          <button
-            onClick={onOpenEstimate}
-            className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-blue-600/30 whitespace-nowrap transition-all transform hover:scale-105 active:scale-95"
-          >
-            <Sparkles className="w-4 h-4 text-cyan-300" />
-            <span>Launch Estimate Calculator</span>
-          </button>
         </div>
       </div>
     </section>
