@@ -11,7 +11,6 @@ import {
   ChevronDown,
   Code2,
   Terminal,
-  Zap,
   Calculator
 } from 'lucide-react';
 
@@ -163,34 +162,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="lg:col-span-5 flex justify-center relative">
             {/* Outer Glow Halo */}
             <div className="relative w-72 h-72 sm:w-88 sm:h-88 lg:w-96 lg:h-96">
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-blue-600 via-purple-600 to-cyan-400 blur-2xl opacity-40 animate-pulse" />
-              
-              {/* Photo Glass Container */}
-              <div className="relative w-full h-full rounded-3xl bg-[#090e29] p-2 border border-white/20 shadow-2xl overflow-hidden backdrop-blur-xl group">
+              <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-600 via-purple-600 to-cyan-400 blur-2xl opacity-40 animate-pulse" />
+
+              {/* Photo Glass Container — circular, image fills it exactly */}
+              <div className="relative w-full h-full rounded-full bg-[#090e29] p-1.5 border border-white/20 shadow-2xl overflow-hidden backdrop-blur-xl group">
                 <img
                   src={DEVELOPER_INFO.profileImage}
                   alt={DEVELOPER_INFO.name}
-                  className="w-full h-full object-cover rounded-2xl grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105"
+                  className="w-full h-full object-cover object-center rounded-full transition-all duration-700 transform group-hover:scale-105"
                   referrerPolicy="no-referrer"
                 />
+              </div>
 
                 {/* Floating Badge 1: Live Products */}
-                <div className="absolute top-4 left-4 bg-[#050816]/90 border border-emerald-500/40 rounded-xl px-3 py-1.5 backdrop-blur-md flex items-center gap-2 shadow-xl animate-bounce-slow">
+                <div className="absolute top-2 left-0 sm:left-2 bg-[#050816]/90 border border-emerald-500/40 rounded-xl px-3 py-1.5 backdrop-blur-md flex items-center gap-2 shadow-xl animate-bounce-slow z-10">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   <div className="text-[11px] font-mono text-white font-bold">
                     3 Live Products Deployed
                   </div>
                 </div>
 
-                {/* Floating Badge 2: Latency Metric */}
-                <div className="absolute bottom-4 right-4 bg-[#050816]/90 border border-blue-500/40 rounded-xl px-3.5 py-2 backdrop-blur-md flex items-center gap-2.5 shadow-xl">
-                  <Zap className="w-4 h-4 text-amber-400" />
-                  <div>
-                    <div className="text-[10px] text-gray-400 font-mono">Question Bank</div>
-                    <div className="text-xs font-bold text-cyan-300 font-mono">1,400 Questions</div>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
 
