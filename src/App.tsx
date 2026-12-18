@@ -6,7 +6,6 @@ import { CustomCursor } from './components/common/CustomCursor';
 import { CommandMenu } from './components/common/CommandMenu';
 import { AIAssistantWidget } from './components/common/AIAssistantWidget';
 import { ResumeModal } from './components/common/ResumeModal';
-import { EstimateCalculatorModal } from './components/common/EstimateCalculatorModal';
 import { Footer } from './components/common/Footer';
 
 import { HeroSection } from './components/sections/HeroSection';
@@ -26,13 +25,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('home');
   const [isCommandMenuOpen, setIsCommandMenuOpen] = useState(false);
   const [isAIAssistantOpen, setIsAIAssistantOpen] = useState(false);
-  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
-  const [isEstimateModalOpen, setIsEstimateModalOpen] = useState(false);
-  const [selectedProjectModal, setSelectedProjectModal] = useState<Project | null>(null);
-
-  const [estimateSummary, setEstimateSummary] = useState<string>('');
-  const [estimateAmount, setEstimateAmount] = useState<number>(0);
-
+  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);  const [selectedProjectModal, setSelectedProjectModal] = useState<Project | null>(null);
   // Scroll section tracking
   useEffect(() => {
     const handleScroll = () => {
@@ -65,11 +58,6 @@ export default function App() {
     }
   };
 
-  const handleSelectEstimate = (summary: string, total: number) => {
-    setEstimateSummary(summary);
-    setEstimateAmount(total);
-    handleNavigate('contact');
-  };
 
   return (
     <div className="min-h-screen bg-[#050816] text-white selection:bg-blue-500 selection:text-white font-sans relative overflow-x-hidden">
@@ -94,7 +82,6 @@ export default function App() {
         <HeroSection
           onNavigate={handleNavigate}
           onOpenResume={() => setIsResumeModalOpen(true)}
-          onOpenEstimate={() => setIsEstimateModalOpen(true)}
         />
 
         <AboutSection
@@ -106,7 +93,6 @@ export default function App() {
 
         <ServicesSection
           onNavigate={handleNavigate}
-          onOpenEstimate={() => setIsEstimateModalOpen(true)}
         />
 
         <ProjectsSection
@@ -123,10 +109,7 @@ export default function App() {
 
         <BlogSection />
 
-        <ContactSection
-          initialEstimateSummary={estimateSummary}
-          initialEstimateAmount={estimateAmount}
-        />
+        <ContactSection />
       </main>
 
       {/* Modern Agency Footer */}
@@ -149,12 +132,6 @@ export default function App() {
       <ResumeModal
         isOpen={isResumeModalOpen}
         onClose={() => setIsResumeModalOpen(false)}
-      />
-
-      <EstimateCalculatorModal
-        isOpen={isEstimateModalOpen}
-        onClose={() => setIsEstimateModalOpen(false)}
-        onSelectEstimate={handleSelectEstimate}
       />
 
       <ProjectModal
