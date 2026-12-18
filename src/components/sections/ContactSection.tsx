@@ -243,7 +243,7 @@ export const ContactSection: React.FC = () => {
                     ) : (
                       <>
                         <Send className="w-4 h-4" />
-                        <span>Send Direct Inquiry to GHULAM HASSAN</span>
+                        <span>Submit</span>
                       </>
                     )}
                   </button>
