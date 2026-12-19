@@ -18,21 +18,33 @@ Rules: answer only from these facts; if asked about hiring/rates, invite them to
 
 function knowledgeAnswer(message) {
   const q = String(message || '').toLowerCase();
-  if (/(rate|price|cost|charge|budget|billing|kitna|qeemat)/.test(q))
+  if (/(kia haal|kya haal|kaise ho|kesay ho|how are you|hal chal|theek ho)/.test(q))
+    return "Alhamdulillah, bilkul theek! Main GHULAM HASSAN ka AI Assistant hun. Aap sunayen, kya haal hai? Us ke projects, skills ya kaam ke baare mein kuch poochna hai to batayen.";
+  if (/^(hi+|hello|hey|assalam|salam|aoa|hii+)[!. ]*$/.test(q.trim()))
+    return "Wa alaikum assalam! Main GHULAM HASSAN ka AI Assistant hun. Aap us ke projects, tech stack, mobile apps ya availability ke baare mein pooch sakte hain.";
+  if (/(shukriya|thanks|thank you|meherbani)/.test(q))
+    return "Koi baat nahi, khushi hui madad karke! Aur kuch poochna ho to batayen, ya seedha WhatsApp (+92 346 3628863) par GHULAM HASSAN se baat kar lein.";
+  if (/(rate|price|cost|charge|budget|billing|kitna|qeemat|paisay|paisa)/.test(q))
     return "Rates project ke scope par depend karte hain — chhoti website/app se lekar full product tak. Exact quote ke liye Contact form ya WhatsApp (+92 346 3628863) par apna project bata dein, GHULAM HASSAN khud reply karega.";
-  if (/(availab|hire|job|contract|freelance|remote|kaam)/.test(q))
+  if (/(availab|hire|job|contract|freelance|remote|kaam kar|work with)/.test(q))
     return "Yes — GHULAM HASSAN is open to freelance projects and remote roles right now. Aap Contact form ya WhatsApp (+92 346 3628863) par message kar dein.";
-  if (/(project|pakforces|e-?commerce|passport|portfolio|case)/.test(q))
+  if (/(project|pakforces|e-?commerce|passport|case stud|banaya|products)/.test(q))
     return "His live products: **PakForces** (pakforces.vercel.app) — Army/Navy/Air Force test-prep portal with a 1,400-question bank and AI questions; **E-Commerce Store** (e-cormarce-6x3m.vercel.app); and **Passport/CNIC Photo Maker** SaaS tool. Scroll to the Projects section for live links.";
-  if (/(mobile|react native|expo|android|ios|app)/.test(q))
+  if (/(mobile|react native|expo|android|ios)/.test(q))
     return "Mobile apps mein GHULAM HASSAN React Native + Expo use karta hai — ek hi codebase se Android aur iOS dono apps banti hain.";
-  if (/(stack|tech|database|mongo|node|react|skill|tools)/.test(q))
+  if (/(website|web app|webapp|site ban|landing)/.test(q))
+    return "Websites aur web apps mein wo React, Next.js, Node.js aur MongoDB se full stack kaam karta hai — jese PakForces aur us ka E-Commerce Store, dono live hain. Apna idea WhatsApp (+92 346 3628863) par bata dein.";
+  if (/(stack|tech|database|mongo|node|react|skill|tools|language)/.test(q))
     return "Tech stack: React, Next.js, TypeScript, Tailwind CSS, Node.js, Express, MongoDB, React Native, Expo, Gemini API aur Vercel deployment.";
-  if (/(contact|email|whatsapp|phone|number)/.test(q))
+  if (/(contact|email|whatsapp|phone|number|rabta)/.test(q))
     return "Contact: ghulamhassan.dev6@gmail.com, WhatsApp +92 346 3628863, GitHub github.com/ghulamhassan120 — ya neeche Contact form bhar dein.";
-  if (/(who|kaun|about|experience|background)/.test(q))
+  if (/(who|kaun|about|experience|background|kon hai)/.test(q))
     return "GHULAM HASSAN is a Full Stack Developer & Mobile App Developer from Pakistan, working worldwide. He builds and deploys live web products and cross-platform mobile apps — not just tutorial demos.";
-  return "Main GHULAM HASSAN ka AI Assistant hun. Aap us ke projects, tech stack, mobile apps, availability ya contact ke baare mein pooch sakte hain — ya seedha WhatsApp (+92 346 3628863) par baat kar lein.";
+  if (/(time|kitna time|duration|deadline|kab tak)/.test(q))
+    return "Time project par depend karta hai — chhoti website kuch dinon mein, full product kuch hafton mein. Apna project WhatsApp (+92 346 3628863) par bata dein, exact time mil jayega.";
+  if (/(ai|chatbot|gemini|assistant)/.test(q))
+    return "GHULAM HASSAN AI features bhi integrate karta hai — PakForces mein Gemini AI se sawal generate hote hain, aur ye chat bhi usi ki misaal hai.";
+  return "Acha sawal hai! Is ka behtareen jawab GHULAM HASSAN khud dega — WhatsApp (+92 346 3628863) ya Contact form par pooch lein. Main yahan us ke projects, tech stack, mobile apps aur availability ke baare mein bata sakta hun.";
 }
 
 export default async function handler(req, res) {
