@@ -13,8 +13,6 @@ import {
   Phone, 
   MapPin 
 } from 'lucide-react';
-import html2canvas from "html2canvas";
-import jsPDF from "jspdf";
 import { DEVELOPER_INFO, EXPERIENCES, EDUCATIONS, SKILL_CATEGORIES } from '../../data/portfolioData';
 
 interface ResumeModalProps {
@@ -25,23 +23,11 @@ interface ResumeModalProps {
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
- const handleDownload = async () => {
-  const resume = document.getElementById("resume");
-
-  const canvas = await html2canvas(resume, {
-    scale: 2,
-    useCORS: true,
-  });
-
-  const imgData = canvas.toDataURL("image/png");
-
-  const pdf = new jsPDF("p", "mm", "a4");
-
-  const pdfWidth = pdf.internal.pageSize.getWidth();
-  const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
-
-  pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
-  pdf.save("Ghulam-Hassan-CV.pdf");
+ const handleDownload = () => {
+  const link = document.createElement("a");
+  link.href = "/Ghulam_Hassan_Resume.pdf";
+  link.download = "Ghulam_Hassan_Resume.pdf";
+  link.click();
 };
   return (
     <div id="resume">
