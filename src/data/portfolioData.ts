@@ -103,66 +103,6 @@ export const PROJECTS: Project[] = [
     architectureDiagram: ["React Storefront", "Express API", "MongoDB Atlas", "Cloudinary CDN", "Vercel"],
     simulatedPreviewType: "ecommerce"
   },
-  {
-    id: "passport-photo-maker",
-    title: "Passport / CNIC Photo Maker",
-    subtitle: "SaaS Tool — AI Background Removal & Print Sheets",
-    category: "SaaS",
-    description: "SaaS tool that removes photo backgrounds with AI, applies white/blue background, auto-frames the face to passport size and generates print-ready sheets.",
-    longDescription: "Passport / CNIC Photo Maker solves a real local problem: people need passport and CNIC photos with exact size and background rules. Upload a photo, the AI removes the background, the face is auto-framed inside a head guide, and you can download a single high-resolution photo, a 4×6 / A4 print sheet with cut lines at 300 DPI, or an online-upload file under 60 KB. Presets cover Pakistan Passport (35×45mm), CNIC, studio blue forms and 2×2 inch.",
-    featured: false,
-    image: dashboardPreview,
-    techStack: ["React", "AI Background Removal", "Canvas API", "Face Detection", "Tailwind CSS"],
-    githubUrl: "https://github.com/ghulamhassan120",
-    liveUrl: "https://github.com/ghulamhassan120",
-    metrics: [
-      { label: "Presets", value: "4 Sizes" },
-      { label: "Print Sheet", value: "300 DPI" },
-      { label: "Upload File", value: "< 60 KB" }
-    ],
-    features: [
-      "AI background removal to white / studio blue / light blue",
-      "Face auto-framing with drag, zoom and brightness adjustment",
-      "Pakistan Passport 35×45mm, CNIC, studio blue and 2×2 inch presets",
-      "4×6 inch and A4 print sheets with cut lines at 300 DPI",
-      "Online-upload file export (350×467px, under 60 KB)"
-    ],
-    challenges: "Passport photos have strict size, background and head-position rules, but users upload ordinary phone photos from any angle and lighting.",
-    solution: "Combined AI segmentation for clean cutouts with face detection to auto-frame the head inside the guide, plus manual drag/zoom so users can fine-tune before printing.",
-    likes: 0,
-    architectureDiagram: ["Photo Upload", "AI Segmentation", "Face Framing", "Canvas Export", "Print Sheet"],
-    simulatedPreviewType: "saas"
-  },
-  {
-    id: "mobile-apps-react-native",
-    title: "Mobile Apps — React Native & Expo",
-    subtitle: "Cross-Platform iOS & Android Apps from One Codebase",
-    category: "Mobile Apps",
-    description: "Mobile applications built with React Native and Expo — one codebase for Android and iOS, connected to the same Node.js / MongoDB backends as my web products.",
-    longDescription: "Alongside web development, I build cross-platform mobile apps with React Native and Expo. One TypeScript codebase ships to both Android and iOS, with navigation, forms, API integration and device features handled through Expo's tooling. Apps connect to the same Express + MongoDB backends used by my web products, so web and mobile share one system.",
-    featured: false,
-    image: ecommercePreview,
-    techStack: ["React Native", "Expo", "TypeScript", "Node.js", "MongoDB", "REST APIs"],
-    githubUrl: "https://github.com/ghulamhassan120",
-    liveUrl: "https://github.com/ghulamhassan120",
-    metrics: [
-      { label: "Platforms", value: "iOS + Android" },
-      { label: "Codebase", value: "One" },
-      { label: "Framework", value: "Expo" }
-    ],
-    features: [
-      "One React Native codebase for Android and iOS",
-      "Expo tooling for fast builds and updates",
-      "Navigation, forms and API-driven screens",
-      "Shared Node.js / MongoDB backend with web products",
-      "TypeScript across the whole app"
-    ],
-    challenges: "Keeping one codebase feeling native on both Android and iOS without doubling development time.",
-    solution: "React Native with Expo and platform-aware styling, backed by shared REST APIs so mobile and web stay in sync.",
-    likes: 0,
-    architectureDiagram: ["React Native App", "Expo", "REST API", "Express Backend", "MongoDB Atlas"],
-    simulatedPreviewType: "dashboard"
-  }
 ];
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
