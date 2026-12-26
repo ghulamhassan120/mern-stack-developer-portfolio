@@ -80,7 +80,7 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
     {
       id: 'nav-projects',
       title: 'Browse Projects',
-      subtitle: 'Live products: PakForces, E-Commerce, Photo Maker, Mobile Apps',
+      subtitle: 'Live products: PakForces, E-Commerce',
       icon: Briefcase,
       color: 'text-blue-400',
       action: () => {
