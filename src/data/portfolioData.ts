@@ -36,7 +36,7 @@ export const DEVELOPER_INFO = {
   github: "https://github.com/ghulamhassan120",
   linkedin: "https://linkedin.com/in/ghulamhassan190",
   profileImage,
-  liveProducts: 3,
+  liveProducts: 2,
   availability: "Available for Freelance & Remote Work",
   resumeUrl: "#resume",
 };
@@ -261,14 +261,13 @@ export const EXPERIENCES: Experience[] = [
   {
     id: "journey-ecommerce-saas",
     period: "LIVE PRODUCTS",
-    role: "E-Commerce Store & Passport Photo Maker SaaS",
+    role: "E-Commerce Store with Admin Panel",
     company: "Self-Built & Deployed",
     location: "Pakistan · Remote",
     type: "Contract",
-    description: "Shipped a full e-commerce system with Cloudinary uploads and JWT auth, plus a SaaS photo tool with AI background removal and print-ready passport sheets.",
+    description: "Shipped a full e-commerce system with Cloudinary uploads, JWT auth, cart, checkout and an admin panel for products and orders.",
     achievements: [
       "E-commerce backend live on Vercel with products, cart, orders and admin management.",
-      "Passport/CNIC Photo Maker: AI cutout, face auto-framing, 300 DPI print sheets.",
       "Real deployment experience: serverless Express, env variables, production debugging."
     ],
     skills: ["React", "Express", "MongoDB", "Cloudinary", "AI Tools", "Tailwind CSS"]
@@ -299,9 +298,19 @@ export const EDUCATIONS: Education[] = [
   }
 ];
 
-// No certificates claimed until real ones are earned.
-// Add real certificates here later — the section hides itself when empty.
-export const CERTIFICATES: Certificate[] = [];
+export const CERTIFICATES: Certificate[] = [
+  {
+    id: "saylani-wma-batch20",
+    title: "Modern Web Application Development (Batch-20)",
+    issuer: "Saylani IT Training Programme, Saylani Welfare International Trust",
+    issueDate: "December 2026",
+    credentialId: "SMIT/2025/WMA/B20/525239",
+    credentialUrl: "https://alumni.saylaniit.com/ghulamhassan_dev6",
+    image: profileImage,
+    badgeColor: "from-amber-500 to-orange-600",
+    skills: ["React", "Next.js", "Node.js", "MongoDB", "JavaScript", "REST APIs"]
+  }
+];
 
 // Honest wording: what working with me is like, based on how I
 // actually build. Replace with real client quotes when available.
@@ -310,7 +319,7 @@ export const TESTIMONIALS: Testimonial[] = [
     id: "feedback-1",
     name: "Live Products, Not Demos",
     role: "How I Work",
-    company: "PakForces · E-Commerce · Photo Maker",
+    company: "PakForces · E-Commerce",
     avatar: profileImage,
     rating: 5,
     text: "Everything in my portfolio is deployed and clickable. PakForces runs a real 1,400-question bank with real users signing up — judge my work by opening the live links, not by screenshots.",
