@@ -24,6 +24,7 @@ import {
 import profileImage from '../assets/images/profile.jpg';
 import ecommercePreview from '../assets/images/nexus_ecommerce_preview_1785833157114.jpg';
 import dashboardPreview from '../assets/images/ai_saas_dashboard_preview_1785833254430.jpg';
+import saylaniCertificate from '../assets/images/saylani-certificate.jpg';
 
 export const DEVELOPER_INFO = {
   name: "GHULAM HASSAN",
@@ -306,7 +307,7 @@ export const CERTIFICATES: Certificate[] = [
     issueDate: "December 2026",
     credentialId: "SMIT/2025/WMA/B20/525239",
     credentialUrl: "https://alumni.saylaniit.com/ghulamhassan_dev6",
-    image: profileImage,
+    image: saylaniCertificate,
     badgeColor: "from-amber-500 to-orange-600",
     skills: ["React", "Next.js", "Node.js", "MongoDB", "JavaScript", "REST APIs"]
   }
