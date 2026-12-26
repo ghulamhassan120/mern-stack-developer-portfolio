@@ -30,7 +30,7 @@ export const CertificatesSection: React.FC = () => {
         </div>
 
         {/* Certificates Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-3xl mx-auto">
           {CERTIFICATES.map((cert) => (
             <div
               key={cert.id}
@@ -38,6 +38,12 @@ export const CertificatesSection: React.FC = () => {
               className="p-6 rounded-3xl bg-[#080d2a] border border-white/10 hover:border-amber-500/50 transition-all duration-300 group cursor-pointer hover:-translate-y-2 shadow-xl hover:shadow-amber-500/10 flex flex-col justify-between"
             >
               <div>
+                <img
+                  src={cert.image}
+                  alt={cert.title}
+                  className="w-full rounded-xl border border-white/10 mb-4"
+                  loading="lazy"
+                />
                 <div className="flex items-center justify-between mb-4">
                   <div className={`p-2.5 rounded-2xl bg-gradient-to-r ${cert.badgeColor} text-white shadow-md`}>
                     <ShieldCheck className="w-6 h-6" />
@@ -92,6 +98,11 @@ export const CertificatesSection: React.FC = () => {
               <div className="space-y-4">
                 <h2 className="text-lg font-bold text-white">{selectedCert.title}</h2>
                 <div className="text-xs text-amber-300 font-mono">Issued by {selectedCert.issuer} ({selectedCert.issueDate})</div>
+                <img
+                  src={selectedCert.image}
+                  alt={selectedCert.title}
+                  className="w-full rounded-xl border border-white/10"
+                />
                 <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-gray-300 font-mono">
                   Credential ID: {selectedCert.credentialId}
                 </div>
