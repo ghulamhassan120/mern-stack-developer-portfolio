@@ -19,7 +19,7 @@ const REAL_REPOS = [
     description:
       'Full stack e-commerce store — React frontend, Express + MongoDB backend, Cloudinary image uploads, JWT authentication. Backend live on Vercel.',
     repoUrl: 'https://github.com/ghulamhassan120/E-cormarce',
-    liveUrl: 'https://e-cormarce-6x3m.vercel.app',
+    liveUrl: 'https://e-cormarce-lu73.vercel.app',
   },
   {
     name: 'mern-stack-developer-portfolio',
