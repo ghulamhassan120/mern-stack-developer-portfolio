@@ -128,20 +128,6 @@ export const SkillsSection: React.FC = () => {
                         )}
                       </div>
 
-                      {/* Proficiency Progress Bar */}
-                      <div className="mt-4 space-y-1.5">
-                        <div className="flex justify-between items-center text-[10px] font-mono text-gray-400">
-                          <span>Proficiency</span>
-                          <span className="text-cyan-400 font-bold">{skill.level}%</span>
-                        </div>
-                        <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden p-[1px]">
-                          <div
-                            className="h-full rounded-full bg-gradient-to-r from-blue-500 via-cyan-400 to-purple-500 transition-all duration-1000 shadow-[0_0_8px_#3B82F6]"
-                            style={{ width: `${skill.level}%` }}
-                          />
-                        </div>
-                      </div>
-
                       {/* Description */}
                       <p className="mt-3 text-[11px] text-gray-400 leading-relaxed">
                         {skill.description}

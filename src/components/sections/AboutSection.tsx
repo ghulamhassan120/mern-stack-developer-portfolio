@@ -95,7 +95,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate, onOpenRe
                 {activeTab === 'bio' && (
                   <div className="space-y-3 animate-in fade-in duration-300">
                     <p>
-                      I am a full stack developer from Pakistan who builds complete products — not just demos. My live work includes PakForces Preparation (a test-prep portal with a 1,400-question bank and AI-generated questions), a full e-commerce store, and a Passport/CNIC Photo Maker SaaS tool. I also build cross-platform mobile apps with React Native and Expo.
+                      I am a full stack developer from Pakistan who builds complete products — not just demos. My live work includes PakForces Preparation (a test-prep portal with a 1,400-question bank and AI-generated questions), and a full e-commerce store with an admin panel. I also build cross-platform mobile apps with React Native and Expo.
                     </p>
                     <p>
                       My standard is simple: everything I show is deployed and clickable, changes are explained in plain language before I make them, and your code and data are never touched without your clear OK.

@@ -25,7 +25,7 @@ export const CertificatesSection: React.FC = () => {
             </span>
           </h2>
           <p className="mt-4 text-sm sm:text-base text-gray-400">
-            Formal technical certifications issued by Amazon Web Services, MongoDB Inc, Meta, and Google Cloud.
+            13 months of full-stack training at Saylani IT Training Programme, completed December 2026.
           </p>
         </div>
 
@@ -115,7 +115,7 @@ export const CertificatesSection: React.FC = () => {
                   rel="noreferrer"
                   className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-xs flex items-center gap-2"
                 >
-                  <span>Verify on Official Issuer Website</span>
+                  <span>View Saylani Alumni Profile</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>

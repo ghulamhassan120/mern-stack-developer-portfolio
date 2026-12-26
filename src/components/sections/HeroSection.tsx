@@ -131,7 +131,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* Highlights Grid */}
             <div className="pt-6 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
               <div className="text-center lg:text-left">
-                <div className="text-2xl font-black text-white font-mono">3</div>
+                <div className="text-2xl font-black text-white font-mono">2</div>
                 <div className="text-[11px] text-gray-400">Live Products</div>
               </div>
               <div className="text-center lg:text-left">
@@ -165,7 +165,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <div className="absolute top-2 left-0 sm:left-2 bg-[#050816]/90 border border-emerald-500/40 rounded-xl px-3 py-1.5 backdrop-blur-md flex items-center gap-2 shadow-xl animate-bounce-slow z-10">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   <div className="text-[11px] font-mono text-white font-bold">
-                    3 Live Products Deployed
+                    2 Live Products Deployed
                   </div>
                 </div>
 
