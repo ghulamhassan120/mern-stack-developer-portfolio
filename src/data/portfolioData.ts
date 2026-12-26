@@ -84,7 +84,7 @@ export const PROJECTS: Project[] = [
     image: ecommercePreview,
     techStack: ["React", "Node.js", "Express", "MongoDB", "Cloudinary", "JWT", "Tailwind CSS"],
     githubUrl: "https://github.com/ghulamhassan120/E-cormarce",
-    liveUrl: "https://e-cormarce-6x3m.vercel.app",
+    liveUrl: "https://e-cormarce-lu73.vercel.app",
     metrics: [
       { label: "Stack", value: "MERN" },
       { label: "Images", value: "Cloudinary" },
