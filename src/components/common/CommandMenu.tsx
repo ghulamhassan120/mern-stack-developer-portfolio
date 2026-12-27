@@ -21,7 +21,7 @@ interface CommandMenuProps {
   isOpen: boolean;
   onClose: () => void;
   onNavigate: (section: SectionId) => void;
-  onOpenAIAssistant: () => void;
+
   onOpenResume: () => void;
 }
 
@@ -29,7 +29,7 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
   isOpen,
   onClose,
   onNavigate,
-  onOpenAIAssistant,
+
   onOpenResume
 }) => {
   const [query, setQuery] = useState('');
@@ -55,17 +55,7 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
   if (!isOpen) return null;
 
   const actions = [
-    {
-      id: 'ai-chat',
-      title: 'Talk to GHULAM HASSAN AI Assistant',
-      subtitle: 'Ask about availability, tech stack, and MERN architecture',
-      icon: Sparkles,
-      color: 'text-purple-400',
-      action: () => {
-        onOpenAIAssistant();
-        onClose();
-      }
-    },
+    
     {
       id: 'resume',
       title: 'View & Download Resume',

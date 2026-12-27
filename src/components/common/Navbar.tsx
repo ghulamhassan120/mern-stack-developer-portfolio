@@ -18,7 +18,7 @@ interface NavbarProps {
   activeSection: SectionId;
   onNavigate: (section: SectionId) => void;
   onOpenCommandMenu: () => void;
-  onOpenAIAssistant: () => void;
+
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
 }
@@ -27,7 +27,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   activeSection,
   onNavigate,
   onOpenCommandMenu,
-  onOpenAIAssistant,
+
   theme,
   onToggleTheme
 }) => {
@@ -140,14 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             {/* AI Assistant Button */}
-            <button
-              onClick={onOpenAIAssistant}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white text-xs font-semibold shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all transform hover:scale-105 active:scale-95"
-              id="ai-assistant-btn"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-cyan-300 animate-spin-slow" />
-              <span className="hidden sm:inline">AI Twin</span>
-            </button>
+            
 
             {/* Mobile Menu Toggle */}
             <button

@@ -4,7 +4,7 @@ import { Navbar } from './components/common/Navbar';
 import { BackgroundCanvas } from './components/common/BackgroundCanvas';
 import { CustomCursor } from './components/common/CustomCursor';
 import { CommandMenu } from './components/common/CommandMenu';
-import { AIAssistantWidget } from './components/common/AIAssistantWidget';
+
 import { ResumeModal } from './components/common/ResumeModal';
 import { Footer } from './components/common/Footer';
 
@@ -23,7 +23,7 @@ import { ContactSection } from './components/sections/ContactSection';
 export default function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('home');
   const [isCommandMenuOpen, setIsCommandMenuOpen] = useState(false);
-  const [isAIAssistantOpen, setIsAIAssistantOpen] = useState(false);
+
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);  const [selectedProjectModal, setSelectedProjectModal] = useState<Project | null>(null);
   // Scroll section tracking
   useEffect(() => {
@@ -71,7 +71,7 @@ export default function App() {
         activeSection={activeSection}
         onNavigate={handleNavigate}
         onOpenCommandMenu={() => setIsCommandMenuOpen(true)}
-        onOpenAIAssistant={() => setIsAIAssistantOpen(true)}
+
         theme="dark"
         onToggleTheme={() => {}}
       />
@@ -116,14 +116,13 @@ export default function App() {
         isOpen={isCommandMenuOpen}
         onClose={() => setIsCommandMenuOpen(false)}
         onNavigate={handleNavigate}
-        onOpenAIAssistant={() => setIsAIAssistantOpen(true)}
+
         onOpenResume={() => setIsResumeModalOpen(true)}
       />
 
-      <AIAssistantWidget
-        isOpen={isAIAssistantOpen}
-        onClose={() => setIsAIAssistantOpen(false)}
-      />
+      <a href="https://wa.me/923463628863?text=Assalamualaikum%2C%20I%20saw%20your%20portfolio%20and%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 font-semibold text-white shadow-lg transition hover:bg-[#1ebe5b]"><img src="https://cdn.simpleicons.org/whatsapp/white" alt="" className="h-6 w-6" />Chat on WhatsApp</a>
+
+
 
       <ResumeModal
         isOpen={isResumeModalOpen}
