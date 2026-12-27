@@ -10,7 +10,7 @@ export const CertificatesSection: React.FC = () => {
 
   return (
     <section id="certificates" className="py-16 relative z-10 bg-[#040614]/80">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[420px] mx-auto px-4 sm:px-6 lg:px-8">
         {CERTIFICATES.map((cert) => (
           <img
             key={cert.id}
