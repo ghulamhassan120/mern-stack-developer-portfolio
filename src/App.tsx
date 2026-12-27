@@ -23,19 +23,19 @@ type ChatMessage = { role: 'user' | 'assistant'; text: string };
 function fallbackAnswer(input: string): string {
   const q = input.toLowerCase();
   const urdu = /\b(kya|hai|mujhe|chahiye|kitna|qeemat|assalam|salam|bhai|karna|hoga|milega)\b/.test(q);
-  if (/price|cost|charge|kitna|qeemat|rate|budget/.test(q)) return urdu ? 'Price project ki requirements par depend karti hai. Sahi quote ke liye WhatsApp par message karein: +923463628863' : 'Pricing depends on your project requirements. For an exact quote, please message on WhatsApp: +923463628863';
-  if (/e-?commerce|online store|shop|store/.test(q)) return urdu ? 'Ji, Ghulam Hassan online store / e-commerce website bana sakte hain, products, cart aur checkout ke sath. Apni requirements WhatsApp par bhejein: +923463628863' : 'Yes, Ghulam Hassan can build an e-commerce / online store website with products, cart and checkout. Share your requirements on WhatsApp: +923463628863';
-  if (/pakforces|project|portfolio|kaam/.test(q)) return urdu ? 'Ghulam Hassan ke projects mein PakForces aur E-Commerce project shamil hain. Mazeed tafseel ke liye WhatsApp karein: +923463628863' : "Ghulam Hassan's projects include PakForces and an E-Commerce project. For more details, message on WhatsApp: +923463628863";
-  if (/service|website|web|app|develop|banan|banwa/.test(q)) return urdu ? 'Ghulam Hassan full stack developer hain aur business website ya online store bana sakte hain. Apni zaroorat batayein ya WhatsApp karein: +923463628863' : 'Ghulam Hassan is a full stack developer who can build a business website or online store for you. Tell me what you need, or message on WhatsApp: +923463628863';
-  if (/assalam|salam|hello|hi\b/.test(q)) return urdu ? 'Wa alaikum assalam! Main Ghulam Hassan ka assistant hoon. Website ya online store ke bare mein koi sawal hai?' : "Hello! I am Ghulam Hassan's assistant. Do you have a question about a website or online store?";
-  return urdu ? 'Shukriya! Website ya online store ke bare mein sawal poochein, ya seedha WhatsApp par message karein: +923463628863' : 'Thanks for your message! Ask me about services, a website or an online store, or message directly on WhatsApp: +923463628863';
+  if (/price|cost|charge|kitna|qeemat|rate|budget/.test(q)) return urdu ? 'Price features par depend karti hai, is liye pehle aap ki needs samajhna zaroori hai, phir WhatsApp +923463628863 par sahi quote mil sakta hai. Aap ko kis type ki website ya online store chahiye?' : 'Price depends on the features, so I need to understand your needs first, then you can get an exact quote on WhatsApp +923463628863. What type of website or online store do you need?';
+  if (/e-?commerce|online store|shop|store/.test(q)) return urdu ? 'Ji bilkul, Ghulam Hassan online store bana sakte hain products, cart aur checkout ke sath. Aap kis type ki products sell karna chahte hain?' : 'Yes, Ghulam Hassan can build an online store with products, cart and checkout. What type of products do you want to sell?';
+  if (/pakforces|project|portfolio|kaam/.test(q)) return urdu ? 'Ghulam Hassan ke projects mein PakForces aur E-Commerce project shamil hain. Aap apne business ke liye kis type ki website chahte hain?' : "Ghulam Hassan's projects include PakForces and an E-Commerce project. What type of website do you want for your business?";
+  if (/service|website|web|app|develop|banan|banwa/.test(q)) return urdu ? 'Ji, Ghulam Hassan business website ya online store bana sakte hain. Aap ka business kis type ka hai?' : 'Yes, Ghulam Hassan can build a business website or online store for you. What type of business do you have?';
+  if (/assalam|salam|hello|hi\b/.test(q)) return urdu ? 'Wa alaikum assalam! Khush amdeed, main Ghulam Hassan ka assistant hoon. Aap ka business kis type ka hai?' : "Hello and welcome! I am Ghulam Hassan's assistant. What type of business do you have?";
+  return urdu ? 'Shukriya! Main aap ki madad kar sakta hoon. Aap ko website chahiye ya online store?' : 'Thanks for your message! I can help with that. Do you need a website or an online store?';
 }
 
 function WhatsAppChatPanel() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([{ role: 'assistant', text: "Assalamualaikum! I am Ghulam Hassan's assistant. Ask me about a website or online store for your business." }]);
+  const [messages, setMessages] = useState<ChatMessage[]>([{ role: 'assistant', text: "Assalamualaikum! Welcome, I am Ghulam Hassan's assistant. What type of business do you have?" }]);
   const endRef = useRef<HTMLDivElement>(null);
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages, open]);
   const send = async () => {
