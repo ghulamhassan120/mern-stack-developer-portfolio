@@ -28,7 +28,7 @@ function knowledgeAnswer(message) {
   const q = String(message || '').toLowerCase();
   if (/(kia haal|kya haal|kaise ho|kesay ho|how are you|hal chal|theek ho)/.test(q))
     return "Alhamdulillah, bilkul theek! Khush amdeed, main GHULAM HASSAN ka AI Assistant hun. Aap ka business kis type ka hai?";
-  if (/^(hi+|hello|hey|assalam|salam|aoa|hii+)[!. ]*$/.test(q.trim()))
+  if (/^(hi+|hello|hey|assalam.*|salam.*|aoa)[!. ]*$/.test(q.trim()))
     return "Wa alaikum assalam! Khush amdeed, main GHULAM HASSAN ka AI Assistant hun. Aap ka business kis type ka hai?";
   if (/(shukriya|thanks|thank you|meherbani)/.test(q))
     return "Bohat shukriya! Khushi hui madad karke. Aap ko website chahiye ya online store?";
