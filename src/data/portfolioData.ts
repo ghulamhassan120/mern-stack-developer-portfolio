@@ -29,7 +29,7 @@ import saylaniCertificate from '../assets/images/saylani-certificate.jpg';
 export const DEVELOPER_INFO = {
   name: "GHULAM HASSAN",
   title: "Full Stack Developer & Mobile App Developer",
-  shortBio: "I build complete web products with React, Next.js, Node.js and MongoDB — and cross-platform mobile apps with React Native & Expo. My projects are live and deployed, not just tutorial demos.",
+  shortBio: "I build complete web products with React, Next.js, Node.js and MongoDB — and cross-platform mobile apps with React Native & Expo. My projects are live and deployed, not just tutorial demos. Website developer in Karachi building online store websites.",
   location: "Pakistan · Working Worldwide",
   email: "ghulamhassan.dev6@gmail.com",
   whatsapp: "+92 346 3628863",
