@@ -155,7 +155,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <div className="relative w-full h-full rounded-full bg-[#090e29] p-1.5 border border-white/20 shadow-2xl overflow-hidden backdrop-blur-xl group">
                 <img
                   src={DEVELOPER_INFO.profileImage}
-                  alt={DEVELOPER_INFO.name}
+                  alt="Ghulam Hassan website developer Karachi"
                   className="w-full h-full object-cover object-center rounded-full transition-all duration-700 transform group-hover:scale-105"
                   referrerPolicy="no-referrer"
                 />
