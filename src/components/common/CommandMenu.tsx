@@ -22,7 +22,7 @@ interface CommandMenuProps {
   onClose: () => void;
   onNavigate: (section: SectionId) => void;
 
-  onOpenResume: () => void;
+  onDownloadResume: () => void;
 }
 
 export const CommandMenu: React.FC<CommandMenuProps> = ({
@@ -30,7 +30,7 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
   onClose,
   onNavigate,
 
-  onOpenResume
+  onDownloadResume
 }) => {
   const [query, setQuery] = useState('');
 
@@ -63,7 +63,7 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
       icon: FileText,
       color: 'text-emerald-400',
       action: () => {
-        onOpenResume();
+        onDownloadResume();
         onClose();
       }
     },

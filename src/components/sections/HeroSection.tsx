@@ -15,12 +15,12 @@ import {
 
 interface HeroSectionProps {
   onNavigate: (section: SectionId) => void;
-  onOpenResume: () => void;
+  onDownloadResume: () => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onNavigate,
-  onOpenResume,
+  onDownloadResume,
 }) => {
   const titles = [
     "Full Stack Developer",
@@ -118,14 +118,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <span>Explore Projects</span>
               </button>
 
-              <button
-                onClick={onOpenResume}
+              <a href="/Ghulam_Hassan_Resume.pdf" download
                 className="px-5 py-3.5 rounded-xl bg-white/5 border border-white/15 hover:bg-white/10 text-gray-300 hover:text-white font-medium text-xs sm:text-sm flex items-center gap-2 transition-all"
                 id="hero-resume-btn"
               >
                 <Download className="w-4 h-4 text-emerald-400" />
                 <span>Resume CV</span>
-              </button>
+              </a>
             </div>
 
             {/* Highlights Grid */}

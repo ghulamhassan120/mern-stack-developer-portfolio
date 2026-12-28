@@ -4,7 +4,7 @@ import { Navbar } from './components/common/Navbar';
 import { BackgroundCanvas } from './components/common/BackgroundCanvas';
 import { CustomCursor } from './components/common/CustomCursor';
 import { CommandMenu } from './components/common/CommandMenu';
-import { ResumeModal } from './components/common/ResumeModal';
+
 import { Footer } from './components/common/Footer';
 import { HeroSection } from './components/sections/HeroSection';
 import { AboutSection } from './components/sections/AboutSection';
@@ -85,7 +85,7 @@ function WhatsAppChatPanel() {
 export default function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('home');
   const [isCommandMenuOpen, setIsCommandMenuOpen] = useState(false);
-  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
+  const downloadResume = () => { const link = document.createElement('a'); link.href = '/Ghulam_Hassan_Resume.pdf'; link.download = 'Ghulam_Hassan_Resume.pdf'; document.body.appendChild(link); link.click(); link.remove(); };
   const [selectedProjectModal, setSelectedProjectModal] = useState<Project | null>(null);
   useEffect(() => {
     const handleScroll = () => {
@@ -112,8 +112,8 @@ export default function App() {
       <CustomCursor enabled={true} />
       <Navbar activeSection={activeSection} onNavigate={handleNavigate} onOpenCommandMenu={() => setIsCommandMenuOpen(true)} theme="dark" onToggleTheme={() => {}} />
       <main className="relative z-10">
-        <HeroSection onNavigate={handleNavigate} onOpenResume={() => setIsResumeModalOpen(true)} />
-        <AboutSection onNavigate={handleNavigate} onOpenResume={() => setIsResumeModalOpen(true)} />
+        <HeroSection onNavigate={handleNavigate} onDownloadResume={downloadResume} />
+        <AboutSection onNavigate={handleNavigate} onDownloadResume={downloadResume} />
         <SkillsSection />
         <ProjectsSection onSelectProject={(project) => setSelectedProjectModal(project)} />
         <ExperienceSection />
@@ -124,9 +124,9 @@ export default function App() {
         <ContactSection />
       </main>
       <Footer onNavigate={handleNavigate} />
-      <CommandMenu isOpen={isCommandMenuOpen} onClose={() => setIsCommandMenuOpen(false)} onNavigate={handleNavigate} onOpenResume={() => setIsResumeModalOpen(true)} />
+      <CommandMenu isOpen={isCommandMenuOpen} onClose={() => setIsCommandMenuOpen(false)} onNavigate={handleNavigate} onDownloadResume={downloadResume} />
       <WhatsAppChatPanel />
-      <ResumeModal isOpen={isResumeModalOpen} onClose={() => setIsResumeModalOpen(false)} />
+      
       <ProjectModal project={selectedProjectModal} onClose={() => setSelectedProjectModal(null)} />
     </div>
   );

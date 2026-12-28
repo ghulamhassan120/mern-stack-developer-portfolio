@@ -17,10 +17,10 @@ import {
 
 interface AboutSectionProps {
   onNavigate: (section: SectionId) => void;
-  onOpenResume: () => void;
+  onDownloadResume: () => void;
 }
 
-export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate, onOpenResume }) => {
+export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate, onDownloadResume }) => {
   const [activeTab, setActiveTab] = useState<'bio' | 'journey' | 'education'>('bio');
 
   return (
@@ -134,8 +134,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate, onOpenRe
 
               {/* Download CV button */}
               <div className="pt-6 border-t border-white/10 flex items-center justify-between">
-                <button
-                  onClick={onOpenResume}
+                <a href="/Ghulam_Hassan_Resume.pdf" download
                   className="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-600/30 transition-all"
                 >
                   <Download className="w-4 h-4" />

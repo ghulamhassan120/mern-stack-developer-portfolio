@@ -38,8 +38,8 @@ export const DEVELOPER_INFO = {
   linkedin: "https://linkedin.com/in/ghulamhassan190",
   profileImage,
   liveProducts: 2,
-  availability: "Available for Freelance & Remote Work",
-  resumeUrl: "#resume",
+  availability: "Available for Freelance",
+  resumeUrl: "/Ghulam_Hassan_Resume.pdf",
 };
 
 export const PROJECTS: Project[] = [
