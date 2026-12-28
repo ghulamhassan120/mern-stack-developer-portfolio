@@ -17,10 +17,10 @@ import {
 
 interface AboutSectionProps {
   onNavigate: (section: SectionId) => void;
-  onDownloadResume: () => void;
+  
 }
 
-export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate, onDownloadResume }) => {
+export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
   const [activeTab, setActiveTab] = useState<'bio' | 'journey' | 'education'>('bio');
 
   return (
@@ -139,7 +139,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate, onDownlo
                 >
                   <Download className="w-4 h-4" />
                   <span>Download Complete Resume PDF</span>
-                </button>
+                </a>
               </div>
             </div>
           </div>

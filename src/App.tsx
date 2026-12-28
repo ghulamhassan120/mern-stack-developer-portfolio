@@ -112,8 +112,8 @@ export default function App() {
       <CustomCursor enabled={true} />
       <Navbar activeSection={activeSection} onNavigate={handleNavigate} onOpenCommandMenu={() => setIsCommandMenuOpen(true)} theme="dark" onToggleTheme={() => {}} />
       <main className="relative z-10">
-        <HeroSection onNavigate={handleNavigate} onDownloadResume={downloadResume} />
-        <AboutSection onNavigate={handleNavigate} onDownloadResume={downloadResume} />
+        <HeroSection onNavigate={handleNavigate} />
+        <AboutSection onNavigate={handleNavigate} />
         <SkillsSection />
         <ProjectsSection onSelectProject={(project) => setSelectedProjectModal(project)} />
         <ExperienceSection />

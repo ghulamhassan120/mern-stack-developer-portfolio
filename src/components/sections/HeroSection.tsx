@@ -15,12 +15,12 @@ import {
 
 interface HeroSectionProps {
   onNavigate: (section: SectionId) => void;
-  onDownloadResume: () => void;
+  
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onNavigate,
-  onDownloadResume,
+  
 }) => {
   const titles = [
     "Full Stack Developer",
